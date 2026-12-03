@@ -244,7 +244,7 @@ const toks = s => norm(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.
 const lc1 = t => /^([A-Z]{2}|P&L|Cotia|Morumbi|Ticketmaster)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
 
 const nucTxt = (f, n) => f.w + ", " + n.n + ". " + PLANO.pdca.filter(x => n[x.k]).map(x => x.n + ": " + n[x.k].map(lc1).join("; ") + ".").join(" ") + " Metas: " + n.kr.map(k => lc1(k.i) + " (" + lc1(k.m) + ")").join("; ") + ".";
-const NUC_RE = [["Diretoria", /diretoria|servicos compartilhados/], ["Futebol Feminino e Demais Modalidades", /feminino|modalidades/], ["Futebol Profissional Masculino", /masculino|futebol profissional|barra funda/], ["Cotia", /cotia|\bbase\b/], ["Morumbi", /morumbi|estadio/], ["Marca, Sócio-Torcedor e Mídia", /\bmarca\b|socio|midia/], ["Lojas SAO", /\blojas?\b/], ["Clube Social", /clube social/]];
+const NUC_RE = [["Centro de Serviços Compartilhados (CSC)", /\bcsc\b|servicos compartilhados/], ["Diretoria", /diretoria/], ["Futebol Feminino e Demais Modalidades", /feminino|modalidades/], ["Futebol Profissional Masculino", /masculino|futebol profissional|barra funda/], ["Cotia", /cotia|\bbase\b/], ["Morumbi", /morumbi|estadio/], ["Marca, Sócio-Torcedor e Mídia", /\bmarca\b|socio|midia/], ["Lojas SAO", /\blojas?\b/], ["Clube Social", /clube social/]];
 function nucFase(q) {
   const m = NUC_RE.find(x => x[1].test(q)); if (!m) return "";
   const i = /(\b30\b|primeiro mes|primeira fase|primeiros dias)/.test(q) ? 0 : /(\b100\b|segunda fase)/.test(q) ? 1 : /(\b180\b|terceira fase|ultima fase)/.test(q) ? 2 : -1;
