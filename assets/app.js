@@ -24,7 +24,7 @@ function blueprint(rows) {
 }
 const legend = `<div class="legend"><span><i class="sw s0"></i>Ação do torcedor</span><span><i class="sw s1"></i>Área do clube</span><span><i class="sw s2"></i>Sistema ou canal</span><span><i class="sw s3"></i>Ponto de atenção ou indicador</span><span>Itens com + abrem detalhe</span></div>`;
 const ctaBlock = txt => `<div class="cta"><p>${esc(txt)}</p><a class="btn cta-btn" href="${BOOK_URL}" target="_blank" rel="noopener">Agendar uma conversa com o Bruno</a></div>`;
-const regras = (t, a) => `<div class="track"><h3>${esc(t)}</h3><ol class="regras">${a.map(x => { const m = x.match(/^\*\*(.+?)\*\* ?(.*)$/); return `<li><b>${esc(m[1].replace(/\.$/, ""))}</b><p>${esc(m[2])}</p></li>`; }).join("")}</ol></div>`;
+const regras = (t, a, cl = "") => `<div class="track"><h3>${esc(t)}</h3><ol class="regras ${cl}">${a.map(x => { const m = x.match(/^\*\*(.+?)\*\* ?(.*)$/); return `<li><b>${esc(m[1].replace(/\.$/, ""))}</b><p>${esc(m[2])}</p></li>`; }).join("")}</ol></div>`;
 const foto = f => `<figure class="photo${f.wide ? " wide" : ""}"><img src="${esc(f.src)}" alt="${esc(f.t)}" loading="lazy"${f.pos ? ` style="object-position:${esc(f.pos)}"` : ""}><figcaption><b>${esc(f.k)}</b>${esc(f.t)}</figcaption></figure>`;
 const prioLabel = p => `<span class="prio p${p}">Prioridade ${p}</span>`;
 
@@ -86,6 +86,20 @@ const RODA = `<svg class="roda" viewBox="0 0 240 240" role="img" aria-label="Cic
 
 /* Simulação do canal: fotos reais do Morumbi, sem fotos de terceiros */
 const ROT = {jogo: "Jogo", gente: "Gente", bora: "Ingressos", loja: "Loja", cafe: "Café"};
+function rodaCrise() {
+  const rot = {"Presidente": ["Presidente"], "Comunicação": ["Comuni-", "cação"], "Jurídico": ["Jurídico"], "ESG, Riscos e Compliance": ["ESG e", "Compliance"], "Operações": ["Operações"], "Área envolvida": ["Área", "envolvida"]};
+  const ord = ["Presidente", "Comunicação", "Jurídico", "Área envolvida", "ESG, Riscos e Compliance", "Operações"];
+  const cx = 210, cy = 210, R = 145;
+  const pos = ord.map((n, i) => { const a = (-90 + i * 60) * Math.PI / 180; return {n, x: cx + R * Math.cos(a), y: cy + R * Math.sin(a)}; });
+  const txt = (l, x, y, cor, tam) => l.map((t, j) => `<text x="${x}" y="${y + (j - (l.length - 1) / 2) * (tam + 3) + tam / 3}" fill="${cor}" font-size="${tam}" text-anchor="middle">${esc(t)}</text>`).join("");
+  return `<svg class="roda-svg" viewBox="0 0 420 410" role="img" aria-label="O Comitê de Gestão de Crise no centro, com Operações, Comunicação, Jurídico, ESG e Compliance e a área envolvida ao redor. O Presidente fica fora do círculo e decide nos casos graves.">
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="4 6"/>
+    ${pos.map(p => `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#fff" stroke-width="2" ${p.n === "Presidente" ? 'stroke-dasharray="6 5"' : ""}/>`).join("")}
+    <g font-family="Sora,sans-serif" font-weight="700">
+    <circle cx="${cx}" cy="${cy}" r="74" fill="#fff"/>${txt(["Comitê", "de Crise"], cx, cy - 8, "#A3132B", 17)}<text x="${cx}" y="${cy + 30}" fill="#47474C" font-size="11.5" font-weight="600" text-anchor="middle">reunião mensal</text>
+    ${pos.map(p => `<circle cx="${p.x}" cy="${p.y}" r="47" fill="${p.n === "Presidente" ? "url(#ouro)" : "#1A1A1C"}" stroke="#fff" stroke-width="${p.n === "Presidente" ? 3 : 0}"/>${txt(rot[p.n], p.x, p.y, "#fff", 12.5)}`).join("")}
+    </g><defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#83511B"/><stop offset="1" stop-color="#AD7631"/></linearGradient></defs></svg>`;
+}
 const cena = x => `<div class="cena"><img src="fotos/canal/${x.f}" alt="" loading="lazy"><span>${esc(x.n)}</span></div>`;
 const telaInsta = () => `<figure class="cel" aria-label="Simulação do perfil no Instagram"><div class="cel-in"><div class="ig-top"><b>brunodosaopaulo</b><span class="simu">Simulação</span></div>
   <div class="ig-p"><img src="fotos/bruno-canal.jpg" alt="Bruno com a camisa do São Paulo no Morumbi"><div><b>${esc(CANAL.nome)}</b><small>Bastidores do São Paulo</small></div></div>
@@ -168,12 +182,15 @@ const VIEWS = {
       <p class="o-cap">Diretorias que já existem</p><div class="o-dirs">${ESTRUTURA.dirs.map(x => `<span><b>${esc(x.n)}</b><small>${esc(x.p)}</small></span>`).join("")}</div></div></div></div>
     <p class="o-fonte">Nomes dos diretores conforme o <a href="${DIRETORIA_URL}" target="_blank" rel="noopener">site oficial do São Paulo</a>, consultado em 5 de dezembro de 2026.</p></div>
     <div class="track"><h3>Como operações trabalha com as outras diretorias</h3><div class="tbl-wrap"><table class="ptab"><thead><tr><th>Diretoria</th><th>Continua cuidando de</th><th>Como operações apoia</th></tr></thead><tbody>${[ESTRUTURA.esporte, ...ESTRUTURA.dirs].map(x => `<tr><td class="e">${esc(x.n)}</td><td>${esc(x.f)}</td><td>${esc(x.o)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="note">${esc(ESTRUTURA.nota)} <a href="${DIRETORIA_URL}" target="_blank" rel="noopener">Ver a diretoria no site do clube</a></p></div>
-    ${regras("Organizar por dentro, aos poucos", ESTRUTURA.regras)}
+    <p class="note">${esc(ESTRUTURA.nota)}</p></div>
+    ${regras("Organizar por dentro, aos poucos", ESTRUTURA.regras, "ouro")}
     <div class="track"><h3>Os núcleos e o Centro de Serviços Compartilhados</h3>
     <div class="group"><div class="g-top"><b>São Paulo FC</b><span>Presidente, Conselhos e Diretoria: estratégia, metas do grupo e prestação de contas</span></div>
     <div class="g-nuc">${NUCLEOS.map(a => `<div><b>${esc(a.n)}</b><small>${esc(a.s)}</small></div>`).join("")}</div>
-    <div class="g-base"><h3>Centro de Serviços Compartilhados</h3><p>Atende a todos os núcleos, com nível de serviço combinado e custo conhecido</p><div>${CENTRO.map(x => `<p><b>${esc(x.n)}</b>${esc(x.d)}</p>`).join("")}</div></div>
+    <div class="g-base"><h3>Centro de Serviços Compartilhados</h3><p>Atende a todos os núcleos, com nível de serviço combinado e custo conhecido</p>
+    <div class="csc-dirs">${CENTRO.map(x => `<div><b>${esc(x.n)}</b>${esc(x.d)}</div>`).join("")}</div>
+    <div class="csc-op cobre"><h4>Diretoria de Operações <span>proposta</span></h4><div>${CENTRO_OP.map(x => `<div><b>${esc(x.n)}</b>${esc(x.d)}</div>`).join("")}</div></div>
+    <div class="csc-nota">${CENTRO_NOTA.map(x => `<p>${md(x)}</p>`).join("")}</div></div>
     <p class="g-pit"><b>ESG, Riscos e Compliance</b> atua em todo o grupo, de forma técnica e independente, conforme o <a href="${PIT_URL}" target="_blank" rel="noopener">Programa de Integridade Tricolor</a>.</p></div></div>
     <div class="track"><h3>Os núcleos, um a um</h3><p class="sm">A prioridade indica a ordem em que cada núcleo passa a ter P&amp;L próprio. A prioridade 1 entra nos primeiros 100 dias. Cotia está nela, ao lado do futebol masculino, porque o programa prevê a integração obrigatória entre os dois.</p>
     <div class="tbl-wrap"><table class="ptab nuc"><thead><tr><th>Núcleo</th><th>De onde vem a receita</th><th>Para onde vai o custo</th><th>A pergunta que o P&amp;L responde</th><th>O que medir</th></tr></thead><tbody>${NUCLEOS.map(a => `<tr><td class="e">${esc(a.n)}${prioLabel(a.p)}</td><td>${esc(a.rec)}</td><td>${esc(a.cus)}</td><td class="q">${esc(a.per)}</td><td>${esc(a.mede)}</td></tr>`).join("")}</tbody></table></div></div>
@@ -181,9 +198,9 @@ const VIEWS = {
     <div class="plbox"><div><b class="cap">Exemplo com números fictícios</b>${cascata()}</div><dl>${PL.map(x => `<div class="${x.k}"><dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div></div>
     ${regras("Quatro regras para o modelo funcionar", REGRAS_GRUPO)}
     <p class="note">Esta divisão é uma proposta inicial, feita sem acesso aos dados internos. No cenário real, ela pode ser diferente e incluir outras áreas estratégicas do clube. O clube também pode já ter parte dessa separação na contabilidade, que seria o ponto de partida, ou já ter tudo isso bem definido, sem precisar de nenhuma modificação.</p>
-    <div class="track"><h3>Comitê de Gestão de Crise</h3><p>${esc(CRISE.intro)}</p>
-    <div class="tbl-wrap crise"><ol>${CRISE.etapas.map(x => `<li><small>${esc(x.q)}</small><b>${esc(x.t)}</b><p>${esc(x.d)}</p></li>`).join("")}</ol></div>
-    <div class="cinza"><h3>Quem participa do comitê</h3><dl class="papeis">${CRISE.papeis.map(x => `<div><dt>${esc(x.n)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div></div>
+    <div class="track"><h3>Comitê de Gestão de Crise</h3><div class="crise-box"><p>${esc(CRISE.intro)}</p>
+    <ol class="flow f5" aria-label="As etapas do comitê">${CRISE.etapas.map(x => `<li><small>${esc(x.q)}</small><b>${esc(x.t)}</b><span>${esc(x.d)}</span></li>`).join("")}</ol>
+    <h4>Quem participa do comitê</h4><div class="roda-c">${rodaCrise()}<dl>${CRISE.papeis.map(x => `<div${x.n === "Presidente" ? ' class="pres"' : ""}><dt>${esc(x.n)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div></div></div>
 `,
 
   "custos": () => `
@@ -311,7 +328,7 @@ function buildChunks() {
     c.push({sec: "Jornada do torcedor", t: "Na jornada do torcedor, " + r.lane.toLowerCase() + ": " + body + ".", k: "jornada torcedor " + r.lane + " " + body});
   });
   NUCLEOS.forEach(a => c.push({sec: "Operação", t: a.n + ". De onde vem a receita: " + lc1(a.rec) + " Para onde vai o custo: " + lc1(a.cus) + " A pergunta que o P&L responde: " + a.per + " O que medir: " + lc1(a.mede), k: a.n + " " + a.n + " " + a.n + " núcleo " + a.s + " " + a.rec + " " + a.cus + " " + a.mede}));
-  c.push({sec: "Operação", t: "O Centro de Serviços Compartilhados (CSC) atende a todos os núcleos: " + CENTRO.map(x => x.n + " (" + lc1(x.d).replace(/\.$/, "") + ")").join("; ") + ".", k: "centro serviços compartilhados csc holding corporativo finanças jurídico compliance pessoas rh tecnologia " + CENTRO.map(x => x.d).join(" ")});
+  c.push({sec: "Operação", t: "O Centro de Serviços Compartilhados (CSC) atende a todos os núcleos: " + [...CENTRO, ...CENTRO_OP].map(x => x.n + " (" + lc1(x.d).replace(/\.$/, "") + ")").join("; ") + ".", k: "rh ti tecnologia comercial departamento médico centro serviços compartilhados csc holding corporativo finanças jurídico compliance pessoas rh tecnologia " + CENTRO.map(x => x.d).join(" ")});
   CUSTOS.alavancas.forEach(a => c.push({sec: "Custos e eficiência", t: a.n + " (" + lc1(a.q) + "): " + a.o + " Como medir: " + lc1(a.m) + ".", k: "custo corte economia " + a.n + " " + a.o}));
   c.push({sec: "Custos e eficiência", t: "As regras para cortar sem perder: " + CUSTOS.regras.map(plain).join(" "), k: "regras cortar proteger receita base comparação " + CUSTOS.regras.map(plain).join(" ")});
   RECEITAS.frentes.forEach(f => c.push({sec: "Receitas recorrentes", t: f.n + ": " + f.d + " " + plain(f.c), k: "receita " + f.n + " " + f.n + " " + f.d + " " + f.c}));

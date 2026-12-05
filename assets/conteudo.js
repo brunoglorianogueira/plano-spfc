@@ -168,15 +168,21 @@ const NUCLEOS = [
   {n:"Clube Social", s:"sócios e estrutura", p:3, rec:"Mensalidades, títulos, taxas, locações, restaurantes e escolas esportivas.", cus:"Manutenção, pessoal, energia, água e serviços.", per:"O que falta para o clube social ser superavitário e não depender de aportes, como propõe o programa?", mede:"Resultado próprio; custo por associado; obras entregues no prazo."}
 ];
 const CENTRO = [
-  {n:"Finanças e contabilidade", d:"Orçamento, P&L de cada núcleo, contabilidade, impostos e pagamentos."},
-  {n:"Suprimentos", d:"Cotação, compras, contratos com fornecedores e alçadas de aprovação."},
+  {n:"Finanças", d:"Orçamento e P&L de cada núcleo, contabilidade, impostos e pagamentos."},
   {n:"Jurídico", d:"Contratos, contencioso e apoio às negociações."},
-  {n:"Pessoas", d:"Contratação, folha, desenvolvimento e avaliação."},
+  {n:"Infraestrutura", d:"Manutenção, limpeza, segurança e obras do estádio, dos CTs e do clube social."},
+  {n:"Comunicação", d:"Imprensa, canais oficiais, site e redes de todos os núcleos."},
+  {n:"Marketing", d:"Marca, campanhas, patrocínios e sócio-torcedor."}
+];
+const CENTRO_OP = [
+  {n:"Suprimentos", d:"Compras e contratos com fornecedores, com alçadas de aprovação, para todas as áreas."},
+  {n:"Comercial", d:"Preço e venda de ingressos, espaços e produtos, junto com Marketing."},
   {n:"Tecnologia e dados", d:"Sistemas integrados, painel de gestão e base única do torcedor."},
-  {n:"Marketing e comunicação", d:"Marca, campanhas, conteúdo, site e redes de todos os núcleos."},
-  {n:"Comercial", d:"Preço e negociação de ingressos, patrocínios, espaços e produtos."},
-  {n:"Facilities", d:"Limpeza, segurança, manutenção e almoxarifado do estádio, dos CTs e do clube social."},
-  {n:"Departamento médico", d:"Saúde, fisioterapia e desempenho para todas as equipes, com autonomia nas decisões clínicas."}
+  {n:"Pessoas", d:"Contratação, folha, desenvolvimento e avaliação."}
+];
+const CENTRO_NOTA = [
+  "**Onde estão RH, TI e Comercial?** Essas funções existem no dia a dia do clube, mas não aparecem como diretorias no site oficial. A proposta é que, no início, fiquem com a Diretoria de Operações, cada uma com um gestor próprio. Se o tamanho e a importância pedirem, o Presidente pode transformá-las em diretorias. Quem responde por cada uma hoje é uma das primeiras perguntas da transição.",
+  "**E o departamento médico?** Fica com a área Esportiva, porque atende os atletas do profissional, de Cotia e do feminino, com autonomia nas decisões clínicas."
 ];
 const PL = [
   {t:"Receitas próprias", d:"O que o núcleo vende para fora: ingresso, show, camisa, mensalidade.", v:100, k:"tot"},
@@ -201,7 +207,7 @@ const CUSTOS = {
     {n:"Banco de dados de contratos", o:"Reunir em um banco de dados todos os contratos (fornecedores, serviços, intermediários e atletas), com dono, valor, vencimento, reajuste e multa. Com IA para extrair as cláusulas, alertas automáticos de vencimento e acesso controlado, ele serve à auditoria e mostra onde estão os maiores gastos.", m:"Contratos relevantes com dono e data", q:"Dias 0 a 100", i:0, f:100},
     {n:"Orçamento base zero por núcleo", o:"Cada núcleo do grupo justifica do zero as suas despesas, em vez de repetir o ano anterior com reajuste. Cada orçamento tem um líder que responde por ele.", m:"Despesa realizada contra a orçada, por núcleo", q:"Dias 15 a 100", i:15, f:100},
     {n:"Compras e renegociação", o:"Curva ABC dos fornecedores: os poucos que concentram a maior parte do gasto são renegociados primeiro. Cotação mínima, verificação do fornecedor pelas regras do PIT e alçadas de aprovação para o restante.", m:"Economia anualizada assinada", q:"Dias 31 a 180", i:31, f:180},
-    {n:"Operação do estádio e facilities", o:"Custo apurado de cada jogo e de cada evento. Limpeza, segurança e manutenção do estádio, dos CTs e do clube social negociadas em conjunto. Eficiência no consumo de energia e água.", m:"Custo por jogo e margem por evento", q:"Dias 31 a 180", i:31, f:180},
+    {n:"Operação do estádio e infraestrutura", o:"Custo apurado de cada jogo e de cada evento. Limpeza, segurança e manutenção do estádio, dos CTs e do clube social negociadas em conjunto. Eficiência no consumo de energia e água.", m:"Custo por jogo e margem por evento", q:"Dias 31 a 180", i:31, f:180},
     {n:"Processos e automação", o:"Eliminar retrabalho e tarefas manuais no financeiro, no atendimento e no administrativo, inclusive com IA aplicada à gestão.", m:"Horas de trabalho manual eliminadas", q:"Dias 60 a 180", i:60, f:180},
     {n:"Acompanhamento e prestação de contas", o:"Painel mensal de despesas por núcleo para o Presidente e a Diretoria, e os dados prontos para os relatórios trimestrais. O corte só existe se aparecer no realizado.", m:"Corte realizado contra a meta aprovada", q:"Todo mês", i:30, f:180}
   ],
@@ -242,7 +248,7 @@ const PLANO = {
     {t:"Escritório de transformação", d:"Transformar em projeto, com dono, prazo e indicador, os compromissos do programa que dependem de operações, e acompanhar todos em uma reunião semanal com o Presidente e os diretores."},
     {t:"Gestão por núcleos", d:"Com a área financeira, organizar o clube como um grupo: cada núcleo com líder, orçamento e P&L próprios, e um Centro de Serviços Compartilhados que atende a todos."},
     {t:"Contratos e suprimentos", d:"Montar o banco de dados de contratos que sustenta a auditoria, e implantar a política de compras, cotação e alçadas, de acordo com o PIT."},
-    {t:"Estádio, eventos e facilities", d:"Calendário integrado entre futebol e shows, custo e margem por evento, e contratos de limpeza, segurança e manutenção do estádio, dos CTs e do clube social."},
+    {t:"Estádio, eventos e infraestrutura", d:"Calendário integrado entre futebol e shows, custo e margem por evento, e contratos de limpeza, segurança e manutenção do estádio, dos CTs e do clube social."},
     {t:"Receitas recorrentes", d:"Apoiar as áreas comercial e de marketing com dados e execução, começando pelos naming rights, e seguir com sócio-torcedor, lojas e experiências."},
     {t:"Experiência do torcedor", d:"Acompanhar a operação da bilheteria e do sócio-torcedor com a Ticketmaster, o atendimento e o dia de jogo, com foco em reter sócios."},
     {t:"Comunicação com o torcedor", d:"Com comunicação e marketing, reestruturar o site e organizar os canais, para que o torcedor encontre calendário, ingressos, experiências, lojas e prestação de contas em um só lugar."},
@@ -277,7 +283,7 @@ const PLANO = {
           A:["Entregar o diagnóstico, com as decisões que ele pede","Escolher cinco ganhos rápidos para a fase seguinte"],
           kr:[{i:"50 maiores contratos no banco de dados, com dono, valor e vencimento", b:"A apurar", m:"100%", x:1},{i:"Base de custos de 2026 aprovada, por área", b:"Não há", m:"Até o dia 30", x:1}]},
         {n:"Centro de Serviços Compartilhados (CSC)", s:"Entender como as áreas de apoio atendem aos núcleos",
-          P:["Conhecer a rotina de finanças, suprimentos, jurídico, pessoas, tecnologia, marketing, comercial, facilities e departamento médico","Levantar equipe, sistemas e custo de cada área","Perguntar aos núcleos o que funciona bem e o que atrasa no atendimento","Identificar atividades repetidas em mais de um núcleo","Escolher e mapear dois processos críticos, como compras e contas a pagar"],
+          P:["Conhecer a rotina de finanças, jurídico, infraestrutura, comunicação, marketing, suprimentos, comercial, tecnologia e pessoas","Levantar equipe, sistemas e custo de cada área","Perguntar aos núcleos o que funciona bem e o que atrasa no atendimento","Identificar atividades repetidas em mais de um núcleo","Escolher e mapear dois processos críticos, como compras e contas a pagar"],
           C:["Validar o mapa dos processos com quem executa"],
           kr:[{i:"Áreas com equipe, sistemas e custo levantados", b:"A apurar", m:"100%"},{i:"Processos críticos mapeados e validados", b:"A apurar", m:"2"}]},
         {n:"Futebol Profissional Masculino", s:"Entender o que o futebol precisa da operação",
@@ -376,7 +382,7 @@ const PLANO = {
           D:["Negociar em conjunto limpeza, segurança e manutenção de Morumbi, Barra Funda, Cotia e clube social"],
           C:["Classificar os eventos por margem","Conferir se o nível de serviço foi mantido nos novos contratos"],
           A:["Rever os eventos de pior margem","Padronizar o roteiro de dia de jogo e de dia de evento"],
-          kr:[{i:"Custo dos contratos de facilities", b:"A apurar", m:"−10%, com o mesmo nível de serviço", x:1},{i:"Jogos e eventos no roteiro padrão", b:"Zero", m:"100%"}]},
+          kr:[{i:"Custo dos contratos de limpeza, segurança e manutenção", b:"A apurar", m:"−10%, com o mesmo nível de serviço", x:1},{i:"Jogos e eventos no roteiro padrão", b:"Zero", m:"100%"}]},
         {n:"Marca, Sócio-Torcedor e Mídia", s:"Fazer a base de sócios voltar a crescer",
           D:["Publicar a primeira versão do novo site, com calendário único e experiências","Unir os cadastros de sócio, ingresso e loja","Testar ações com os sócios em risco de cancelar"],
           C:["Ouvir os sócios que cancelaram","Acompanhar as entregas do novo contrato de naming rights","Medir o uso do novo site"],
@@ -465,7 +471,7 @@ const ESTRUTURA = {
     {n:"Comunicação", p:"Felipe Espindola", f:"Imprensa, canais oficiais e posicionamento do clube.", o:"Informação confirmada e a tempo, sobretudo em momentos de crise."},
     {n:"Marketing", p:"André Marques Nunes Gonçalves", f:"Marca, patrocínios, sócio-torcedor e campanhas.", o:"Execução das entregas aos patrocinadores e dados sobre a jornada do torcedor."}
   ],
-  nota:"As seis diretorias e os nomes dos diretores são os que aparecem no site oficial, consultado em 5 de dezembro de 2026. A divisão de responsabilidades é a minha leitura de fora, a confirmar com cada diretor. O desenho final e as nomeações cabem ao Presidente e às instâncias previstas no Estatuto.",
+  nota:"A divisão de responsabilidades é a minha leitura de fora, a confirmar com cada diretor. O desenho final e as nomeações cabem ao Presidente e às instâncias previstas no Estatuto.",
   regras:[
     "**Começar com quem já está lá.** Antes de criar cargo ou área, entender quem faz o quê e dar a essas pessoas processo, dado e prioridade.",
     "**Mudar a rotina antes do organograma.** O P&L de cada núcleo pode começar como um controle gerencial, com as equipes atuais. A estrutura só muda se a prática mostrar que precisa.",
@@ -476,11 +482,11 @@ const ESTRUTURA = {
 const CRISE = {
   intro:"Todo clube grande passa por crises, e o maior prejuízo costuma vir do improviso: versões diferentes, áreas paradas e profissionais sem saber o que dizer. A proposta é ter um Comitê de Gestão de Crise pequeno, com papéis definidos antes do problema, para que o restante do clube continue trabalhando. O comitê se reúne todo mês, e não só quando a crise chega, para olhar os temas sensíveis antes que se tornem críticos: atuar de forma preventiva, e não apenas reativa. Se essa estrutura já existir, o trabalho é reforçá-la.",
   papeis:[
-    {n:"Presidente", d:"Preside o comitê, toma as decisões finais e fala pelo clube nos casos mais graves."},
+    {n:"Presidente", d:"Não precisa estar em toda reunião. Recebe o resumo de cada encontro e toma as decisões finais nos casos graves."},
     {n:"Comunicação", d:"Fala pelo clube, com uma versão só, e atende a imprensa."},
     {n:"Jurídico", d:"Avalia riscos e orienta o que pode ser dito e feito."},
     {n:"ESG, Riscos e Compliance", d:"Conduz a apuração, com independência."},
-    {n:"Operações", d:"Organiza a pauta e as reuniões, reúne os fatos e mantém jogos, contratos e serviços funcionando."},
+    {n:"Operações", d:"Coordena o comitê: organiza a pauta mensal, reúne os fatos e mantém jogos, contratos e serviços funcionando."},
     {n:"Área envolvida", d:"Entra conforme o caso, inclusive a área esportiva, e traz quem conhece o assunto."}
   ],
   etapas:[
