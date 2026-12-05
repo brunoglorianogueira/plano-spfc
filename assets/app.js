@@ -84,6 +84,22 @@ const RODA = `<svg class="roda" viewBox="0 0 240 240" role="img" aria-label="Cic
   <g font-family="Sora,sans-serif" font-weight="700" font-size="28" text-anchor="middle"><text x="176" y="75" fill="#A3132B">P</text><text x="176" y="185" fill="#fff">D</text><text x="65" y="185" fill="#A3132B">C</text><text x="65" y="75" fill="#fff">A</text></g>
   <path d="M97 120a23 23 0 1 1 8 17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M103 148l1-12 12 2" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
+/* Simulação do canal: cenas desenhadas, sem escudo nem fotos de terceiros */
+const CENAS = {
+  jogo: `<rect width="320" height="180" fill="#15151A"/><path d="M0 74Q160 22 320 74V112Q160 66 0 112Z" fill="#A3132B"/><path d="M0 92Q160 44 320 92" fill="none" stroke="#fff" stroke-width="5"/><path d="M0 112Q160 66 320 112V180H0Z" fill="#2E7D46"/><path d="M0 140Q160 96 320 140L320 158Q160 114 0 158Z" fill="#37915A"/><ellipse cx="160" cy="134" rx="46" ry="15" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M34 70V18M286 70V18" stroke="#8A8A90" stroke-width="4"/><g fill="#FFF6D6"><rect x="16" y="8" width="36" height="13" rx="2"/><rect x="268" y="8" width="36" height="13" rx="2"/></g><path d="M18 21L0 92H70L50 21Z M270 21L250 92H320L302 21Z" fill="#FFF6D6" opacity=".13"/>`,
+  gente: `<rect width="320" height="180" fill="#DDDDE0"/><rect y="122" width="320" height="58" fill="#2E7D46"/><path d="M0 138H320M0 158H320" stroke="#37915A" stroke-width="9"/><circle cx="222" cy="62" r="22" fill="#C68B62"/><path d="M198 56a24 22 0 0 1 48 0l12 4h-60z" fill="#A3132B"/><path d="M182 150c0-38 14-58 40-58s40 20 40 58z" fill="#161617"/><path d="M188 120h68" stroke="#fff" stroke-width="5"/><path d="M188 128h68" stroke="#A3132B" stroke-width="5"/><path d="M262 60L286 166" stroke="#7E4318" stroke-width="5"/><path d="M272 164h30l-4 8h-28z" fill="#54545A"/>`,
+  cafe: `<rect width="320" height="180" fill="#7E4318"/><rect y="118" width="320" height="62" fill="#3B2212"/><circle cx="214" cy="62" r="19" fill="#C68B62"/><path d="M180 118c0-26 12-36 34-36s34 10 34 36z" fill="#161617"/><circle cx="276" cy="66" r="17" fill="#8A5A3C"/><path d="M246 118c0-22 10-34 30-34s30 12 30 34z" fill="#F5F5F6"/><path d="M196 128h30v12a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#fff"/><path d="M226 132h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#fff" stroke-width="4"/><path d="M205 120q-5-7 0-13M216 120q-5-7 0-13" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/><rect x="262" y="112" width="13" height="30" rx="6.5" fill="#DDDDE0"/><path d="M268 142v18" stroke="#DDDDE0" stroke-width="4"/>`,
+  metas: `<rect width="320" height="180" fill="#A3132B"/><rect x="166" y="22" width="134" height="136" rx="10" fill="#fff"/><g fill="#DDDDE0"><rect x="206" y="42" width="78" height="10" rx="5"/><rect x="206" y="76" width="64" height="10" rx="5"/><rect x="206" y="110" width="72" height="10" rx="5"/></g><circle cx="188" cy="47" r="10" fill="#2E7D46"/><circle cx="188" cy="81" r="10" fill="#E0A100"/><circle cx="188" cy="115" r="10" fill="#A3132B"/><path d="M180 144h100" stroke="#161617" stroke-width="4" stroke-linecap="round"/>`
+};
+const cena = x => `<svg class="cena" viewBox="0 0 320 180" role="img" aria-label="Ilustração da série ${esc(x.n)}">${CENAS[x.k]}<rect x="12" y="12" width="${x.n.length * 8.2 + 20}" height="26" rx="13" fill="#fff"/><text x="22" y="30" font-family="Sora,sans-serif" font-weight="700" font-size="13.5" fill="#A3132B">${esc(x.n)}</text></svg>`;
+const telaInsta = () => `<figure class="cel" aria-label="Simulação do perfil no Instagram"><div class="cel-in"><div class="ig-top"><b>brunodosaopaulo</b><span class="simu">Simulação</span></div>
+  <div class="ig-p"><img src="fotos/bruno-canal.jpg" alt="Foto de Bruno Glória Nogueira"><div><b>${esc(CANAL.nome)}</b><small>Canal institucional</small></div></div>
+  ${CANAL.bio.map(x => `<p>${esc(x)}</p>`).join("")}<div class="ig-b"><span>Seguir</span><span>Enviar pergunta</span></div>
+  <div class="ig-h">${CANAL.series.map(x => `<div><i>${esc({jogo: "Jogo", gente: "Gente", cafe: "Café", metas: "Metas"}[x.k])}</i></div>`).join("")}</div>
+  <div class="ig-g">${["jogo", "metas", "gente", "cafe", "jogo", "gente"].map((k, i) => `<svg viewBox="${k === "jogo" ? "75 0 170 180" : "150 0 170 180"}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${CENAS[k]}</svg>`).join("")}</div></div><figcaption>Instagram: vídeos curtos e perguntas da torcida</figcaption></figure>`;
+const telaYT = () => `<figure class="yt" aria-label="Simulação do canal no YouTube"><div class="yt-in"><div class="yt-top"><img src="fotos/bruno-canal.jpg" alt=""><div><b>${esc(CANAL.nome)}</b><small>Prestação de contas e bastidores</small></div><span class="simu">Simulação</span></div>
+  <div class="yt-g">${CANAL.series.map(x => `<div><div class="yt-t">${cena(x)}<i>${esc(x.m)}</i><u aria-hidden="true"></u></div><b>${esc(x.t)}</b></div>`).join("")}</div></div><figcaption>YouTube: conversas mais longas e o balanço do mês</figcaption></figure>`;
+
 /* ---------- Abas ---------- */
 const VIEWS = {
   "inicio": () => `
@@ -148,17 +164,30 @@ const VIEWS = {
 
   "operacao": () => `<div class="prose"><span class="eyebrow">Operação</span><h2>O São Paulo como um grupo de negócios</h2>
     <p class="lead">Futebol, formação, estádio, varejo e clube social são negócios muito diferentes. A proposta é funcionar como uma <strong>holding com um Centro de Serviços Compartilhados (CSC)</strong>: cada núcleo tem líder, orçamento e P&amp;L próprios, como se fosse uma empresa independente, e o CSC presta serviços a todos. Assim dá para analisar cada núcleo em separado e entender o que pode melhorar.</p>
-    <p>O programa da chapa já prevê isso para o clube social, com contas próprias e serviços compartilhados rateados por critérios claros. A ideia aqui é estender a mesma lógica aos outros núcleos.</p></div>
-    <div class="group"><div class="g-top"><b>São Paulo FC</b><span>Presidente, Conselhos e CEO: estratégia, metas do grupo e prestação de contas</span></div>
+    <p>O programa da chapa já prevê isso para o clube social, com contas próprias e serviços compartilhados rateados por critérios claros. A ideia aqui é estender a mesma lógica aos outros núcleos, <strong>aos poucos e dentro da estrutura que já existe</strong>. O desenho dos núcleos mostra o destino, e não o primeiro passo.</p></div>
+    <div class="track"><h3>A estrutura de gestão</h3><p>${esc(ESTRUTURA.intro)}</p>
+    <div class="org"><div class="o-cons"><h4>Conselhos</h4><ul>${ESTRUTURA.conselhos.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p>Orientam, aprovam e fiscalizam, conforme o Estatuto.</p></div>
+      <div class="o-main"><div class="o-box"><b>Presidente</b><span>Direção e representação do clube</span></div><div class="o-box"><b>CEO</b><span>Gestão do dia a dia e integração das áreas</span></div>
+      <div class="o-dir"><h4>Diretoria</h4><div class="o-exec"><div class="o-box"><b>Executivo de Futebol</b><span>${esc(ESTRUTURA.futebol)}</span></div><div class="o-box eu cobre"><em>A cadeira que proponho ocupar</em><b>Executivo de Operações</b><span>${esc(ESTRUTURA.operacoes)}</span></div></div>
+      <p class="o-cap">Diretorias que já existem</p><div class="o-dirs">${ESTRUTURA.dirs.map(x => `<span>${esc(x.n)}</span>`).join("")}</div></div></div></div></div>
+    <div class="track"><h3>Como operações trabalha com as diretorias que já existem</h3><div class="tbl-wrap"><table class="ptab"><thead><tr><th>Diretoria</th><th>Continua cuidando de</th><th>Como operações apoia</th></tr></thead><tbody>${ESTRUTURA.dirs.map(x => `<tr><td class="e">${esc(x.n)}</td><td>${esc(x.f)}</td><td>${esc(x.o)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">${esc(ESTRUTURA.nota)} <a href="${DIRETORIA_URL}" target="_blank" rel="noopener">Ver a diretoria no site do clube</a></p></div>
+    ${regras("Organizar por dentro, aos poucos", ESTRUTURA.regras)}
+    <div class="track"><h3>Os núcleos e o Centro de Serviços Compartilhados</h3>
+    <div class="group"><div class="g-top"><b>São Paulo FC</b><span>Presidente, Conselhos e Diretoria: estratégia, metas do grupo e prestação de contas</span></div>
     <div class="g-nuc">${NUCLEOS.map(a => `<div><b>${esc(a.n)}</b><small>${esc(a.s)}</small></div>`).join("")}</div>
     <div class="g-base"><h3>Centro de Serviços Compartilhados</h3><p>Atende a todos os núcleos, com nível de serviço combinado e custo conhecido</p><div>${CENTRO.map(x => `<p><b>${esc(x.n)}</b>${esc(x.d)}</p>`).join("")}</div></div>
-    <p class="g-pit"><b>ESG, Riscos e Compliance</b> atua em todo o grupo, de forma técnica e independente, conforme o <a href="${PIT_URL}" target="_blank" rel="noopener">Programa de Integridade Tricolor</a>.</p></div>
+    <p class="g-pit"><b>ESG, Riscos e Compliance</b> atua em todo o grupo, de forma técnica e independente, conforme o <a href="${PIT_URL}" target="_blank" rel="noopener">Programa de Integridade Tricolor</a>.</p></div></div>
     <div class="track"><h3>Os núcleos, um a um</h3><p class="sm">A prioridade indica a ordem em que cada núcleo passa a ter P&amp;L próprio. A prioridade 1 entra nos primeiros 100 dias. Cotia está nela, ao lado do futebol masculino, porque o programa prevê a integração obrigatória entre os dois.</p>
     <div class="tbl-wrap"><table class="ptab nuc"><thead><tr><th>Núcleo</th><th>De onde vem a receita</th><th>Para onde vai o custo</th><th>A pergunta que o P&amp;L responde</th><th>O que medir</th></tr></thead><tbody>${NUCLEOS.map(a => `<tr><td class="e">${esc(a.n)}${prioLabel(a.p)}</td><td>${esc(a.rec)}</td><td>${esc(a.cus)}</td><td class="q">${esc(a.per)}</td><td>${esc(a.mede)}</td></tr>`).join("")}</tbody></table></div></div>
     <div class="track"><h3>O P&amp;L de cada núcleo</h3><p class="sm">P&amp;L é a demonstração de resultado: o que entra, o que sai e o que sobra. A estrutura é a mesma para todos, para que os núcleos possam ser comparados.</p>
     <div class="plbox"><div><b class="cap">Exemplo com números fictícios</b>${cascata()}</div><dl>${PL.map(x => `<div class="${x.k}"><dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div></div>
     ${regras("Quatro regras para o modelo funcionar", REGRAS_GRUPO)}
-    <p class="note">Esta divisão é uma proposta inicial, feita sem acesso aos dados internos. No cenário real, ela pode ser diferente e incluir outras áreas estratégicas do clube. O clube também pode já ter parte dessa separação na contabilidade, que seria o ponto de partida, ou já ter tudo isso bem definido, sem precisar de nenhuma modificação.</p>`,
+    <p class="note">Esta divisão é uma proposta inicial, feita sem acesso aos dados internos. No cenário real, ela pode ser diferente e incluir outras áreas estratégicas do clube. O clube também pode já ter parte dessa separação na contabilidade, que seria o ponto de partida, ou já ter tudo isso bem definido, sem precisar de nenhuma modificação.</p>
+    <div class="track"><h3>Gestão de crise</h3><p>${esc(CRISE.intro)}</p>
+    <div class="tbl-wrap crise"><ol>${CRISE.etapas.map(x => `<li><small>${esc(x.q)}</small><b>${esc(x.t)}</b><p>${esc(x.d)}</p></li>`).join("")}</ol></div>
+    <div class="cinza"><h3>Quem participa do grupo</h3><dl class="papeis">${CRISE.papeis.map(x => `<div><dt>${esc(x.n)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div></div>
+`,
 
   "custos": () => `
     <div class="prose"><span class="eyebrow">Custos e eficiência</span><h2>Gastar menos e gastar melhor</h2>
@@ -196,11 +225,26 @@ const VIEWS = {
     <div class="track"><h3>Depois dos 180 dias</h3><div class="depois">${PLANO.depois.map(d => `<div><b>${esc(d.t)}</b><p>${esc(d.d)}</p></div>`).join("")}</div></div>
     <div class="qbox cobre"><h3>Perguntas que este plano precisa responder com a nova gestão</h3><ol class="qlist">${PLANO.perguntas.map(q => `<li>${esc(q)}</li>`).join("")}</ol></div>`,
 
+  "transparencia": () => `
+    <div class="prose"><span class="eyebrow">Transparência</span><h2>Mostrar o trabalho faz parte do trabalho</h2><p class="lead">${esc(CANAL.intro)}</p></div>
+    <div class="track"><h3>O ritmo da prestação de contas</h3><div class="ritmo">${CANAL.ritmo.map(x => `<div><small>${esc(x.q)}</small><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join("")}</div></div>
+    <div class="track"><h3>O canal "${esc(CANAL.nome)}"</h3><p>O nome é provisório. Seria um canal institucional no Instagram e no YouTube, criado com Comunicação e Marketing. As telas abaixo são uma <strong>simulação</strong>: o canal ainda não existe.</p>
+    <div class="canal">${telaInsta()}${telaYT()}</div></div>
+    <div class="track"><h3>As quatro séries</h3><div class="series">${CANAL.series.map(x => `<article>${cena(x)}<div><h4>${esc(x.n)}</h4><p>${esc(x.d)}</p></div></article>`).join("")}</div></div>
+    ${regras("Quatro regras para o canal", CANAL.regras)}
+    <div class="duo2"><div class="track"><h3>Começar com um teste</h3><div class="cinza"><p>${esc(CANAL.piloto)}</p></div></div><div class="track"><h3>O que medir</h3><div class="cinza"><ul>${CANAL.medir.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`,
+
   "porque": () => `
     <div class="prose"><span class="eyebrow">Por que eu</span><h2>Um executivo de operações, um torcedor desde criança</h2></div>
+    ${PORQUE.video ? `<video class="vid" controls playsinline preload="metadata" src="${esc(PORQUE.video)}"></video>` : ""}
     <div class="prof"><div class="pcard"><h3>O profissional</h3><p>${esc(PORQUE.profissional)}</p><p><a href="${PORQUE.portfolio}" target="_blank" rel="noopener">Conheça a minha trajetória completa →</a></p></div>
     <dl>${PORQUE.fatos.map(f => `<div><dt><small>${esc(f.u)}</small>${esc(f.v)}</dt><dd>${esc(f.t)}</dd></div>`).join("")}</dl></div>
     <div class="assoc"><h3>Mais de dez anos em diretorias de associações</h3><p>${esc(PORQUE.assocIntro)}</p><div>${PORQUE.assoc.map(x => `<article><b>${esc(x.n)}</b><span>${esc(x.c)} · ${esc(x.q)}</span><p>${esc(x.d)}</p></article>`).join("")}</div></div>
+    <div class="track"><h3>Compromisso com a formação no futebol</h3><p>${esc(FORMACAO.intro)}</p>
+    <ol class="trilha">${FORMACAO.trilha.map(x => `<li><small>${esc(x.q)}</small><b><a href="${x.u}" target="_blank" rel="noopener">${esc(x.n)}</a></b><span>${esc(x.c)}</span><p>${esc(x.d)}</p></li>`).join("")}</ol></div>
+    <div class="track"><h3>O que um gestor de clube estuda, e onde isso está neste plano</h3><p class="sm">${esc(FORMACAO.mapaIntro)}</p>
+    <div class="tbl-wrap"><table class="ptab"><thead><tr><th>Tema do curso</th><th>Onde aparece neste plano</th><th>O que quero aprofundar</th></tr></thead><tbody>${FORMACAO.mapa.map(x => `<tr><td class="e">${esc(x.m)}</td><td><a href="#${x.h}">${esc(x.p)}</a></td><td>${esc(x.a)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">Temas resumidos a partir do programa público do curso, consultado em 4 de dezembro de 2026. A ordem da trilha depende das turmas abertas e da rotina do clube. Não tenho vínculo com a CBF Academy.</p></div>
     <div class="photos">${PORQUE.fotos.filter(f => !f.wide).map(foto).join("")}</div>
     <div class="torc-g">${PORQUE.fotos.filter(f => f.wide).map(foto).join("")}<div class="torc"><h3>O torcedor</h3><p>${esc(PORQUE.torcedor)}</p></div></div>
     <p class="frase">${esc(PORQUE.missao)}</p>
@@ -287,6 +331,9 @@ function buildChunks() {
   c.push({sec: "Por que eu", t: PORQUE.profissional, k: "bruno experiência trajetória quem " + PORQUE.profissional});
   c.push({sec: "Por que eu", t: PORQUE.assocIntro + " " + PORQUE.assoc.map(x => x.n + " (" + lc1(x.c) + ", " + x.q + "): " + lc1(x.d)).join(" "), k: "associação diretoria associações cdl agm poder público conselho estatuto política " + PORQUE.assocIntro});
   c.push({sec: "Por que eu", t: PORQUE.torcedor, k: "torcedor paixão são-paulino família " + PORQUE.torcedor});
+  CRISE.etapas.forEach(x => c.push({sec: "Operação", t: "Na gestão de crise, " + lc1(x.t) + " (" + lc1(x.q) + "): " + lc1(x.d), k: "crise imprensa " + x.t + " " + x.d}));
+  ESTRUTURA.dirs.forEach(x => c.push({sec: "Operação", t: "Diretoria de " + x.n + ": continua cuidando de " + lc1(x.f) + " Operações apoia com " + lc1(x.o), k: "diretoria diretor " + x.n + " " + x.f + " " + x.o}));
+  CANAL.series.forEach(x => c.push({sec: "Transparência", t: "Série \"" + x.n + "\": " + x.d, k: "canal série vídeo " + x.n + " " + x.d}));
   const df = {};
   c.forEach(x => { x.s = toks(x.k); new Set(x.s).forEach(w => df[w] = (df[w] || 0) + 1); });
   c.forEach(x => { x.tf = {}; x.s.forEach(w => x.tf[w] = (x.tf[w] || 0) + 1); });
@@ -311,6 +358,10 @@ function socialPart(q) {
   return {g, rest, only: toks(rest).length === 0};
 }
 const INTENTS = [
+  {re: /(gestao de crise|comite de crise|\bcrises?\b|escandalo)/, a: () => CRISE.intro + "\n\nAs etapas são: " + CRISE.etapas.map(x => lc1(x.t) + " (" + lc1(x.q) + ")").join(", ") + ". O detalhe está na seção \"Operação\"."},
+  {re: /(\bcbf\b|\bcursos?\b|formacao no futebol|experiencia (no|com|em) futebol)/, nd: true, a: () => "Nas palavras do Bruno: \"" + FORMACAO.intro + "\"\n\nA trilha prevista: " + FORMACAO.trilha.map(x => x.n + " (" + lc1(x.q) + ")").join("; ") + ". O detalhe está na seção \"Por que eu\"."},
+  {re: /(transparen|prestacao de contas|prestar contas|instagram|youtube|influenc|bruno do sao paulo|\bcanal\b)/, a: () => CANAL.intro + "\n\nO canal \"" + CANAL.nome + "\", com nome provisório, teria quatro séries: " + CANAL.series.map(x => x.n).join("; ") + ". " + plain(CANAL.regras[0]) + " As simulações estão na seção \"Transparência\"."},
+  {re: /(organograma|\bceo\b|executivo de operacoes|hierarquia|estrutura (de gestao|do clube|ideal)|mudar (toda )?a estrutura|quem (o bruno )?responde|diretorias)/, a: () => ESTRUTURA.intro + "\n\nE a mudança é gradual: " + lc1(plain(ESTRUTURA.regras[0])) + " " + plain(ESTRUTURA.regras[1]) + " O desenho está na seção \"Operação\"."},
   {re: /(associac|\bcdl\b|\bagm\b|gato mineiro|poder publico|experiencia politica)/, nd: true, a: () => "Nas palavras do Bruno: \"" + PORQUE.assocIntro + "\"\n\n" + PORQUE.assoc.map(x => "• " + x.n + ", " + lc1(x.c) + ", " + x.q + ": " + lc1(x.d)).join("\n") + "\n\nO detalhe está na seção \"Por que eu\"."},
   {re: /(ja foi feito|ja foi construido|ja existe|ja funciona|quem (ja )?passou|desprez|trabalho anterior)/, nd: true, a: () => faqA("ja foi feito")},
   {re: /(salari|remunera|pretensao|quanto (ele|o bruno) (ganha|quer|cobra)|beneficios do cargo)/, nd: true, a: () => "Remuneração e condições não fazem parte deste plano. É um assunto para conversar diretamente com o Bruno, pelo botão de WhatsApp no canto inferior da tela."},
@@ -334,7 +385,7 @@ const INTENTS = [
   {re: /(torce|torcedor desde|paixao|sao-paulino|sao paulino|familia)/, nd: true, a: () => "Nas palavras do Bruno: \"" + PORQUE.torcedor + "\" As fotos estão na seção \"Por que eu\"."},
   {re: /divida/, a: () => "A dívida era de " + DIAG.divida.map(x => "R$ " + x.t + " milhões (" + lc1(x.l) + ")").join(", ") + ". As fontes usam definições diferentes de dívida, então o valor precisa ser confirmado com os dados internos. A renegociação fica com a área financeira; operações ajuda com contratos revistos e orçamento por núcleo. As fontes estão na seção \"Diagnóstico\"."},
   {re: /(receita|balanco|numeros|financ|caixa)/, a: () => "Pelos números públicos: " + DIAG.kpis.slice(0, 5).map(k => k.v + " " + k.l).join("; ") + ". As fontes e a composição da receita estão na seção \"Diagnóstico\"."},
-  {re: /(o que e (este|esse) plano|sobre o plano|o que tem (aqui|nesta pagina)|o que posso perguntar|o que voce sabe)/, nd: true, a: () => "Esta página reúne uma proposta do Bruno para a área de operações do São Paulo nos primeiros 180 dias da nova gestão. São sete seções: \"Diagnóstico\", \"Jornada do torcedor\", \"Operação\", \"Custos e eficiência\", \"Receitas recorrentes\", \"Plano de 180 dias\" e \"Por que eu\". Pode me perguntar sobre qualquer uma delas."}
+  {re: /(o que e (este|esse) plano|sobre o plano|o que tem (aqui|nesta pagina)|o que posso perguntar|o que voce sabe)/, nd: true, a: () => "Esta página reúne uma proposta do Bruno para a área de operações do São Paulo nos primeiros 180 dias da nova gestão. São oito seções: \"Diagnóstico\", \"Jornada do torcedor\", \"Operação\", \"Custos e eficiência\", \"Receitas recorrentes\", \"Plano de 180 dias\", \"Transparência\" e \"Por que eu\". Pode me perguntar sobre qualquer uma delas."}
 ];
 function answer(q) {
   if (!CHUNKS) buildChunks();

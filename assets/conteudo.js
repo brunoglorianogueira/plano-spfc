@@ -267,7 +267,7 @@ const PLANO = {
       nota:"Neste primeiro ciclo entram a Diretoria, os quatro núcleos de prioridade 1 e o CSC, tratado aqui como um núcleo de apoio: ele não tem receita própria e responde por custo, prazo e qualidade do atendimento. O Futebol Feminino, as Lojas SAO e o Clube Social começam nas fases seguintes, mas os contratos e as despesas deles já fazem parte do levantamento geral.",
       nucs:[
         {n:"Diretoria", s:"Gestão do grupo, metas e prestação de contas",
-          P:["Conversar com o Presidente, o Vice, o CEO, cada líder de área e quem já passou por elas","Registrar o que já funciona e deve ser mantido","Combinar com a auditoria e o Compliance o método e o acesso aos contratos","Definir com o CEO os indicadores do grupo e a reunião semanal"],
+          P:["Conversar com o Presidente, o Vice, o CEO, cada líder de área e quem já passou por elas","Registrar o que já funciona e deve ser mantido","Combinar com a auditoria e o Compliance o método e o acesso aos contratos","Definir com o CEO os indicadores do grupo e a reunião semanal","Verificar se já existe um plano de gestão de crise e mapear os principais riscos"],
           D:["Montar o banco de dados, começando pelos 50 maiores contratos","Levantar a despesa de 2026 por área e por fornecedor"],
           C:["Conferir os números com finanças e auditoria"],
           A:["Entregar o diagnóstico, com as decisões que ele pede","Escolher cinco ganhos rápidos para a fase seguinte"],
@@ -301,10 +301,10 @@ const PLANO = {
       nucs:[
         {n:"Diretoria", s:"Gestão do grupo, metas e prestação de contas",
           P:["Ordenar as frentes por economia e dificuldade","Propor, com finanças e auditoria, a meta de corte e o orçamento de cada núcleo","Desenhar as regras do P&L e dos acertos entre núcleos"],
-          D:["Completar o banco de dados de contratos","Renegociar com os 20 maiores fornecedores de serviços","Colocar em uso a primeira versão do painel de indicadores"],
+          D:["Completar o banco de dados de contratos","Renegociar com os 20 maiores fornecedores de serviços","Colocar em uso a primeira versão do painel de indicadores","Formar o grupo de gestão de crise, com papéis definidos, e fazer uma simulação"],
           C:["Comparar a economia assinada com a fatura paga","Conferir o P&L com a contabilidade"],
           A:["Levar ao Presidente o que a auditoria recomenda mudar"],
-          kr:[{i:"Economia anualizada, já assinada em contrato", b:"Zero", m:"Um terço da meta de corte aprovada", x:1}]},
+          kr:[{i:"Economia anualizada, já assinada em contrato", b:"Zero", m:"Um terço da meta de corte aprovada", x:1},{i:"Plano de gestão de crise", b:"A apurar", m:"Aprovado e simulado"}]},
         {n:"Centro de Serviços Compartilhados (CSC)", s:"Combinar prazos e testar um jeito mais simples de atender",
           P:["Definir o que fica no CSC e o que continua em cada núcleo","Combinar com os núcleos prazos de atendimento por tipo de pedido","Propor um critério simples para dividir o custo do CSC"],
           D:["Testar a nova política de compras em duas áreas","Testar um canal único de pedidos, começando por suprimentos e tecnologia","Começar a automatizar contas a pagar e conferência de notas"],
@@ -406,6 +406,7 @@ const PLANO = {
 
 /* ---------- Por que eu ---------- */
 const PORQUE = {
+  video:"", /* quando o vídeo estiver pronto: "assets/video-bruno.mp4" */
   torcedor:"Sou mineiro, de uma família de atleticanos, e escolhi o São Paulo quando tinha aproximadamente 10 anos, em uma das épocas mais vencedoras do clube, a do São Paulo de Telê Santana. Cresci com a camisa tricolor, e aos 18, assim que pude viajar sozinho, fui conhecer o Morumbi. Hoje divido essa paixão com a minha esposa, também são-paulina, assim como a família dela. Ver o clube passar por esta fase dói. E é por isso que eu não quero mais só assistir: quero ajudar a reconstruí-lo, contando com toda a minha experiência profissional e acadêmica.",
   profissional:"Há quase 20 anos estruturo operações e equipes comerciais em saúde, varejo óptico e distribuição. Fui COO por 16 anos de um distribuidor que foi o maior distribuidor Alcon do Brasil (2012 a 2016); fui franqueado de duas lojas de uma rede da EssilorLuxottica; e fui COO de uma consultoria que organizou mais de 250 encontros científicos em mais de 20 cidades para a indústria farmacêutica. Sou formado em Ciência da Computação, com mestrado em Administração, e acredito numa ordem para implantar mudanças: primeiro pessoas, depois processos, por fim tecnologia.",
   fatos:[
@@ -440,5 +441,92 @@ const FAQ = [
   ["Como o plano respeita o PIT?","O Programa de Integridade Tricolor é ponto de partida, e não uma etapa posterior. Na prática: fornecedores verificados antes da contratação, conflitos de interesse declarados, alçadas de aprovação registradas e compras conferidas por amostragem com o Compliance. A proposta é trabalhar ao lado da Diretoria de ESG, Riscos e Compliance, hoje conduzida por Roberto Armelin."],
   ["E o trabalho que já foi feito no clube?","Ele é o ponto de partida. Muita gente dedicou anos ao São Paulo, e o plano começa por ouvir essas pessoas e registrar o que já funciona e deve ser mantido. O Programa de Integridade Tricolor, as lojas SAO, o contrato com a Live Nation e o acordo com a Ticketmaster são exemplos de bases já montadas. A proposta é dar continuidade e método, e mudar só o que os dados mostrarem que pode melhorar."],
   ["E a SAF?","O plano não toma posição sobre a SAF. O programa da chapa prevê um estudo independente no primeiro ano, comparando os modelos, e o debate nos órgãos do clube. O que operações faz é deixar a casa pronta para qualquer decisão: contratos organizados, resultado de cada núcleo conhecido, governança clara e dados confiáveis."],
+  ["Vai mudar toda a estrutura do clube?","Não. A proposta é criar organização dentro do que já existe, aos poucos: começar com as pessoas e as diretorias atuais, melhorar a rotina antes de mexer no organograma, testar em poucas áreas e só ampliar o que funcionar. O executivo de operações trabalharia ao lado do executivo de futebol, os dois respondendo ao CEO, com respeito ao Estatuto e aos Conselhos."],
   ["Como é a primeira semana?","Ouvir antes de mudar: conhecer o Presidente, o CEO e cada líder de área, entender como cada um trabalha, combinar com a auditoria e o Compliance o acesso aos contratos e acompanhar a estreia da Ticketmaster na bilheteria. Ao final dos primeiros 30 dias, a gestão recebe um diagnóstico escrito e uma lista de ganhos rápidos."]
 ];
+
+/* ---------- Estrutura de gestão, crise, formação e transparência ---------- */
+const DIRETORIA_URL = "https://www.saopaulofc.net/institucional/diretoria/";
+const ESTRUTURA = {
+  intro:"O programa da chapa prevê um CEO e profissionais de mercado. Dentro dessa ideia, a proposta é ter um executivo de futebol e um executivo de operações lado a lado, os dois respondendo ao CEO, que responde ao Presidente. As diretorias que já existem continuam, e todos formam a mesma Diretoria.",
+  conselhos:["Conselho Deliberativo","Conselho de Administração","Conselho Consultivo","Conselho Fiscal"],
+  futebol:"Elenco, comissão técnica, contratações e o resultado em campo.",
+  operacoes:"Processos, contratos, projetos e indicadores, para que o futebol e as outras áreas trabalhem melhor.",
+  dirs:[
+    {n:"Finanças", f:"Caixa, dívida, orçamento e contabilidade.", o:"Dados de custo por área e por contrato, e acompanhamento das metas de cada núcleo."},
+    {n:"Jurídico", f:"Contratos, contencioso e segurança jurídica.", o:"Banco de dados de contratos, com dono, vencimento e alerta, para que nada chegue em cima da hora."},
+    {n:"ESG, Riscos e Compliance", f:"Integridade, riscos e cumprimento do PIT, com independência.", o:"Processos de compras que já nascem dentro das regras, e informação aberta para conferência."},
+    {n:"Infraestrutura", f:"Estádio, centros de treinamento, obras e manutenção.", o:"Calendário único, custo por jogo e por evento, e negociação conjunta de serviços."},
+    {n:"Comunicação", f:"Imprensa, canais oficiais e posicionamento do clube.", o:"Informação confirmada e a tempo, sobretudo em momentos de crise."},
+    {n:"Marketing", f:"Marca, patrocínios, sócio-torcedor e campanhas.", o:"Execução das entregas aos patrocinadores e dados sobre a jornada do torcedor."}
+  ],
+  nota:"As seis diretorias são as que aparecem no site oficial, consultado em 4 de dezembro de 2026. A divisão de responsabilidades é a minha leitura de fora, a confirmar com cada diretor. O desenho final e as nomeações cabem ao Presidente e às instâncias previstas no Estatuto.",
+  regras:[
+    "**Começar com quem já está lá.** Antes de criar cargo ou área, entender quem faz o quê e dar a essas pessoas processo, dado e prioridade.",
+    "**Mudar a rotina antes do organograma.** O P&L de cada núcleo pode começar como um controle gerencial, com as equipes atuais. A estrutura só muda se a prática mostrar que precisa.",
+    "**Um passo de cada vez.** Testar em duas áreas, medir, corrigir e só então ampliar. Uma melhoria pequena que fica vale mais do que uma grande reforma que para no meio.",
+    "**Construir junto.** Um clube tem história, associados e Conselhos. Mudança que dura é a que foi explicada, ouvida e combinada com cada instância."
+  ]
+};
+const CRISE = {
+  intro:"Todo clube grande passa por crises, e o maior prejuízo costuma vir do improviso: versões diferentes, áreas paradas e profissionais sem saber o que dizer. A proposta é ter um grupo pequeno, com papéis definidos antes do problema, para que o restante do clube continue trabalhando. Se essa estrutura já existir, o trabalho é reforçá-la.",
+  papeis:[
+    {n:"CEO", d:"Coordena o grupo, decide e mantém o Presidente informado."},
+    {n:"Comunicação", d:"Fala pelo clube, com uma versão só, e atende a imprensa."},
+    {n:"Jurídico", d:"Avalia riscos e orienta o que pode ser dito e feito."},
+    {n:"ESG, Riscos e Compliance", d:"Conduz a apuração, com independência."},
+    {n:"Operações", d:"Reúne os fatos e mantém jogos, contratos e serviços funcionando."},
+    {n:"Área envolvida", d:"Entra conforme o caso e traz quem conhece o assunto."}
+  ],
+  etapas:[
+    {t:"Prevenir", q:"Antes", d:"Mapa dos principais riscos, contatos atualizados, porta-voz definido e ao menos uma simulação por ano."},
+    {t:"Reunir os fatos", q:"Primeira hora", d:"Acionar o grupo, separar o que é fato do que é boato e preservar documentos."},
+    {t:"Responder", q:"No mesmo dia", d:"Posição oficial curta e verdadeira, inclusive sobre o que ainda não se sabe. Funcionários são avisados antes ou junto com a imprensa."},
+    {t:"Proteger a rotina", q:"Enquanto durar", d:"Só o grupo cuida da crise. Futebol, estádio, lojas e atendimento seguem com a agenda normal e uma orientação clara."},
+    {t:"Aprender", q:"Depois", d:"Registrar o que aconteceu, corrigir o processo que falhou e prestar contas do que mudou."}
+  ]
+};
+const FORMACAO = {
+  intro:"Boa parte da gestão de um clube é a mesma de qualquer empresa: pessoas, contratos, caixa, processos e atendimento. O que é próprio do futebol fica com o executivo de futebol, mas quero entender cada vez melhor o ambiente em que ele trabalha. Por isso, assumo o compromisso de estudar com frequência na CBF Academy, sem tirar o foco da operação.",
+  trilha:[
+    {q:"Primeiro passo", n:"Gestão de Futebol", c:"160 horas, on-line", d:"A visão geral: governança, finanças, comunicação, direito desportivo, estádios e departamento de futebol.", u:"https://cbfacademy.com.br/escola-gestao-e-negocios/gestao-de-futebol/"},
+    {q:"Em seguida", n:"Governança e Compliance no Futebol", c:"60 horas, on-line", d:"Riscos, integridade, proteção de dados e reputação, em linha com o Programa de Integridade Tricolor.", u:"https://cbfacademy.com.br/escola-gestao-e-negocios/governanca-conformidade-futebol/"},
+    {q:"Depois", n:"Gestão de Centros de Treinamento", c:"40 horas, on-line", d:"Estrutura, uso e manutenção dos CTs, para apoiar melhor a Barra Funda e Cotia.", u:"https://cbfacademy.com.br/escola-gestao-e-negocios/gestao-de-ct-em-clubes-de-futebol/"},
+    {q:"Mais à frente", n:"CBF Masters", c:"Programa internacional", d:"Para líderes com pelo menos cinco anos de experiência na indústria do futebol. É um objetivo de longo prazo.", u:"https://cbfacademy.com.br/master/cbf-masters/"}
+  ],
+  mapaIntro:"Usei o programa do curso de Gestão de Futebol como roteiro, para conferir se este plano cobre o que um gestor de clube precisa dominar, e para mostrar o que ainda quero aprofundar.",
+  mapa:[
+    {m:"Estrutura, governança e organização", p:"Estrutura de gestão e regras do grupo", h:"operacao", a:"Regras e funcionamento das federações e ligas"},
+    {m:"Planejamento estratégico e inovação", p:"Plano de 180 dias, com ciclo PDCA e metas", h:"plano", a:"O equilíbrio entre resultado esportivo e econômico"},
+    {m:"Finanças e liderança", p:"P&L por núcleo, orçamento e alavancas de custo", h:"custos", a:"Contabilidade própria dos clubes, como o registro de atletas"},
+    {m:"Comunicação e mídias", p:"Gestão de crise e canal de transparência", h:"transparencia", a:"Direitos de transmissão e relação com a imprensa esportiva"},
+    {m:"Marketing e gestão comercial", p:"Naming rights, sócio-torcedor, lojas e patrocínio", h:"receitas", a:"Ativações de patrocínio no futebol"},
+    {m:"Direito desportivo", p:"Contratos organizados, com apoio do Jurídico", h:"custos", a:"Contratos de atletas, direito de imagem e de arena"},
+    {m:"Competições, eventos e estádios", p:"Morumbi: calendário, visitas técnicas e margem por evento", h:"plano", a:"Segurança e controle de público em dia de jogo"},
+    {m:"Departamento de futebol", p:"Apoio em viagens, CTs e contratos, sem decisão técnica", h:"operacao", a:"A rotina do executivo de futebol, da base e da análise de desempenho"}
+  ]
+};
+const CANAL = {
+  nome:"Bruno do São Paulo",
+  intro:"O programa da chapa prevê indicadores todo mês, balancetes a cada trimestre e explicação dos desvios. Esses documentos são essenciais, mas pouca gente os lê. A ideia é levar a mesma prestação de contas para onde o torcedor já está, em vídeos curtos e em linguagem simples, mostrando que o São Paulo também está sendo reconstruído fora do gramado.",
+  ritmo:[
+    {q:"Toda semana", t:"Bastidores e pessoas", d:"Vídeos curtos no canal, com quem faz o clube funcionar."},
+    {q:"Todo mês", t:"Metas em 3 minutos", d:"O que avançou, o que atrasou e o próximo passo."},
+    {q:"A cada trimestre", t:"Relatório explicado", d:"Os números oficiais traduzidos, com as perguntas da torcida."}
+  ],
+  bio:["O dia a dia de quem trabalha para o São Paulo voltar ao seu lugar.","Operação, bastidores e prestação de contas."],
+  series:[
+    {k:"jogo", n:"Dia de jogo", t:"O Morumbi antes dos portões", m:"8 min", d:"O estádio por trás da festa: gramado, segurança, limpeza, bilheteria e a equipe que chega antes de todo mundo."},
+    {k:"gente", n:"Quem faz o São Paulo", t:"O dia de quem cuida do gramado", m:"6 min", d:"Entrevistas com funcionários de todas as áreas, da rouparia ao financeiro, muitos deles com décadas de casa."},
+    {k:"cafe", n:"Café com a torcida", t:"Perguntas sem filtro", m:"25 min", d:"Cafés e almoços com youtubers e influenciadores dedicados ao São Paulo, inclusive os mais críticos."},
+    {k:"metas", n:"Metas em 3 minutos", t:"O que prometemos e o que entregamos", m:"3 min", d:"O placar do mês, com as metas no verde, no amarelo e no vermelho, e o motivo de cada uma."}
+  ],
+  regras:[
+    "**O canal é do clube.** O rosto pode ser o meu, mas a conta, as senhas e o conteúdo pertencem ao São Paulo e continuam com ele se eu sair.",
+    "**Feito com as áreas.** Pauta e aprovação junto com Comunicação e Marketing, e consulta ao Jurídico e ao Compliance quando o tema pedir.",
+    "**Nada que atrapalhe o time.** Contratações, vestiário, lesões, negociações em andamento e dados pessoais ficam de fora.",
+    "**A verdade inteira.** O que não deu certo também aparece. Convidados perguntam o que quiserem, sem pagamento e sem roteiro combinado."
+  ],
+  piloto:"Começar pequeno: oito semanas de teste, depois dos primeiros 30 dias e com a aprovação do Presidente, do CEO e da Comunicação. Ao final, a decisão de continuar, ajustar ou encerrar sai dos números.",
+  medir:["Quantas pessoas assistem até o fim","Perguntas da torcida respondidas","Tom dos comentários ao longo do tempo","Interesse gerado em sócio, visitas e lojas"]
+};
