@@ -126,7 +126,7 @@ const VIEWS = {
       <ol class="flow" aria-label="Do compromisso ao resultado">${CAMINHO.map(c => `<li><b>${esc(c.t)}</b><span>${esc(c.d)}</span></li>`).join("")}</ol>
     </div></div>
     <div class="ben" id="ben">
-      <div class="ben-head"><div class="avatar" aria-hidden="true">T</div><div><h2>Pergunte ao Telê <button type="button" class="info-btn" data-info aria-label="Sobre o Telê" aria-expanded="false">i</button></h2><p class="ben-sub">Telê é o assistente deste plano. Ele conhece o diagnóstico, a jornada do torcedor, os núcleos do clube, as frentes de custos e receitas e o plano de 180 dias, e responde com base neles. Não tem acesso a dados internos do clube.</p></div></div>
+      <div class="ben-head"><div class="avatar" aria-hidden="true">T</div><div><h2>Pergunte ao Telê <button type="button" class="info-btn" data-info aria-label="Sobre o Telê" aria-expanded="false">i</button></h2><p class="ben-sub">Telê é o assistente deste plano. Ele conhece o diagnóstico, os torcedores, os núcleos do clube, as frentes de custos e receitas e o plano de 180 dias, e responde com base neles. Não tem acesso a dados internos do clube.</p></div></div>
       <div class="chips" id="faq"></div>
       <form class="ask" id="askForm">
         <label for="q" style="position:absolute;left:-9999px">Sua pergunta</label>
@@ -141,7 +141,7 @@ const VIEWS = {
       <a class="card" href="#custos"><span class="k">Custos e eficiência</span><h3>Gastar menos e melhor</h3><p>As alavancas de corte, na ordem certa, e as regras para não cortar o que gera receita.</p></a>
       <a class="card" href="#receitas"><span class="k">Receitas recorrentes</span><h3>Menos dependência da venda de atletas</h3><p>Naming rights, sócio-torcedor, experiências, lojas e dados.</p></a>
       <a class="card" href="#plano"><span class="k">Plano de 180 dias</span><h3>O que fazer e entregar</h3><p>Linha do tempo, ciclos de melhoria, metas com indicador e perguntas para a gestão.</p></a>
-      <a class="card" href="#jornada"><span class="k">Jornada do torcedor</span><h3>Do vínculo ao dia de jogo</h3><p>O que o torcedor vive, quem entrega cada etapa e onde a operação pode melhorar.</p></a>
+      <a class="card" href="#jornada"><span class="k">Torcedores</span><h3>Do vínculo ao dia de jogo</h3><p>O que o torcedor vive, quem entrega cada etapa e onde a operação pode melhorar.</p></a>
       <a class="card" href="#transparencia"><span class="k">Transparência</span><h3>Mostrar o trabalho</h3><p>A prestação de contas oficial e um canal que aproxima o torcedor dos bastidores.</p></a>
       <a class="card" href="#porque"><span class="k">Por que eu</span><h3>Quem propõe o plano</h3><p>A trajetória, a formação e o motivo de querer trabalhar pelo São Paulo.</p></a>
     </div>
@@ -157,14 +157,14 @@ const VIEWS = {
         ${cols("Sócios-torcedores", "mil sócios", DIAG.socios, "[6] [7]")}
       </div>
       <div class="reads">
+        <div class="read open"><h3>O que está em aberto</h3><ul>${lis(DIAG.aberto)}</ul></div>
         <div class="read bad"><h3>O que exige atenção</h3><ul>${lis(DIAG.ruim)}</ul></div>
         <div class="read good"><h3>O que joga a favor</h3><ul>${lis(DIAG.bom)}</ul></div>
-        <div class="read open"><h3>O que está em aberto</h3><ul>${lis(DIAG.aberto)}</ul></div>
       </div>
       <div class="sources"><b>Fontes deste plano</b><ol>${DIAG.fontes.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol></div>`,
 
   "jornada": () => `
-    <div class="prose"><span class="eyebrow">Jornada do torcedor</span><h2>O torcedor como cliente do clube</h2>
+    <div class="prose"><span class="eyebrow">Torcedores</span><h2>O torcedor como cliente do clube</h2>
     <p class="lead">Este é um <strong>desenho ilustrativo</strong>. A jornada de verdade precisa ser construída com os times de marketing e comercial, principalmente, e com os outros que se fizerem necessários. A intenção aqui é mostrar o que é possível: prever quem está perto de cancelar, criar ações diferentes para trazer o torcedor para mais perto e faturar mais com produtos e experiências.</p></div>
     ${legend}<div class="scroll">${blueprint(JORNADA)}</div>
     <div class="track site"><h3>O site oficial, porta de entrada do torcedor</h3><p>${esc(SITE.intro)}</p>
@@ -319,14 +319,14 @@ function buildChunks() {
   FAQ.forEach(([q, a]) => c.push({t: a, k: q + " " + a, w: 1.1, sec: "Início"}));
   PILARES.forEach(p => c.push({sec: "Início", t: p.t + ": " + plain(p.d) + " Como operações ajuda: " + lc1(plain(p.o)), k: p.t + " pilar programa proposta chapa " + plain(p.d) + " " + plain(p.o)}));
   BASES.forEach(b => c.push({sec: "Início", t: plain(b.d), k: b.t + " " + plain(b.d)}));
-  c.push({sec: "Jornada do torcedor", t: "Sobre o site oficial, os pontos que o Bruno trataria primeiro: " + SITE.itens.map(x => lc1(x.b) + " (" + lc1(x.q) + ")").join("; ") + ".", k: "site página internet portal link calendário anúncio propaganda comunicação digital " + SITE.itens.map(x => x.a + " " + x.b).join(" ")});
+  c.push({sec: "Torcedores", t: "Sobre o site oficial, os pontos que o Bruno trataria primeiro: " + SITE.itens.map(x => lc1(x.b) + " (" + lc1(x.q) + ")").join("; ") + ".", k: "site página internet portal link calendário anúncio propaganda comunicação digital " + SITE.itens.map(x => x.a + " " + x.b).join(" ")});
   c.push({sec: "Diagnóstico", t: "Os principais números públicos: " + DIAG.kpis.map(k => k.v + " " + k.l).join("; ") + ".", k: "diagnóstico números balanço dívida receita caixa pessoal " + DIAG.kpis.map(k => k.v + " " + k.l).join(" ")});
   c.push({sec: "Diagnóstico", t: "O que exige atenção: " + DIAG.ruim.map(plain).join(" "), k: "preocupa problema risco " + DIAG.ruim.map(plain).join(" ")});
   c.push({sec: "Diagnóstico", t: "O que joga a favor: " + DIAG.bom.map(plain).join(" "), k: "favor positivo bom " + DIAG.bom.map(plain).join(" ")});
   c.push({sec: "Diagnóstico", t: "O que está em aberto: " + DIAG.aberto.map(plain).join(" "), k: "aberto indefinido " + DIAG.aberto.map(plain).join(" ")});
   JORNADA.filter(r => !r.sep).forEach(r => {
     const body = r.cells.map((cl, i) => cl.length ? PHASES[i].n + ": " + cl.map(x => x.t.toLowerCase() + (x.d ? " (" + x.d + ")" : "")).join(", ") : "").filter(Boolean).join("; ");
-    c.push({sec: "Jornada do torcedor", t: "Na jornada do torcedor, " + r.lane.toLowerCase() + ": " + body + ".", k: "jornada torcedor " + r.lane + " " + body});
+    c.push({sec: "Torcedores", t: "Na jornada do torcedor, " + r.lane.toLowerCase() + ": " + body + ".", k: "jornada torcedor " + r.lane + " " + body});
   });
   NUCLEOS.forEach(a => c.push({sec: "Operação", t: a.n + ". De onde vem a receita: " + lc1(a.rec) + " Para onde vai o custo: " + lc1(a.cus) + " A pergunta que o P&L responde: " + a.per + " O que medir: " + lc1(a.mede), k: a.n + " " + a.n + " " + a.n + " núcleo " + a.s + " " + a.rec + " " + a.cus + " " + a.mede}));
   c.push({sec: "Operação", t: "O Centro de Serviços Compartilhados (CSC) atende a todos os núcleos: " + [...CENTRO, ...CENTRO_OP].map(x => x.n + " (" + lc1(x.d).replace(/\.$/, "") + ")").join("; ") + ".", k: "rh ti tecnologia comercial departamento médico centro serviços compartilhados csc holding corporativo finanças jurídico compliance pessoas rh tecnologia " + CENTRO.map(x => x.d).join(" ")});
@@ -349,6 +349,20 @@ function buildChunks() {
   CRISE.etapas.forEach(x => c.push({sec: "Operação", t: "Na gestão de crise, " + lc1(x.t) + " (" + lc1(x.q) + "): " + lc1(x.d), k: "crise imprensa " + x.t + " " + x.d}));
   ESTRUTURA.dirs.forEach(x => c.push({sec: "Operação", t: "Diretoria de " + x.n + ": continua cuidando de " + lc1(x.f) + " Operações apoia com " + lc1(x.o), k: "diretoria diretor " + x.n + " " + x.f + " " + x.o}));
   CANAL.series.forEach(x => c.push({sec: "Transparência", t: "Série \"" + x.n + "\": " + x.d, k: "canal série vídeo " + x.n + " " + x.d}));
+  CRISE.papeis.forEach(x => c.push({sec: "Operação", t: "No Comitê de Gestão de Crise, " + x.n + ": " + lc1(x.d), k: "comitê crise participa quem papel " + x.n + " " + x.d}));
+  c.push({sec: "Operação", t: CRISE.intro, k: "comitê crise reunião mensal preventiva reativa " + CRISE.intro});
+  c.push({sec: "Operação", t: ESTRUTURA.intro + " Os diretores hoje, segundo o site oficial: " + ESTRUTURA.dirs.map(x => x.n + ", " + x.p).join("; ") + ".", k: "diretores nomes quem diretor atual estrutura presidente conselhos " + ESTRUTURA.dirs.map(x => x.n + " " + x.p).join(" ")});
+  c.push({sec: "Operação", t: "Área Esportiva: continua cuidando de " + lc1(ESTRUTURA.esporte.f) + " Operações apoia com " + lc1(ESTRUTURA.esporte.o), k: "esportiva diretor esportivo futebol " + ESTRUTURA.esporte.f + " " + ESTRUTURA.esporte.o});
+  c.push({sec: "Operação", t: "Organizar por dentro, aos poucos: " + ESTRUTURA.regras.map(plain).join(" "), k: "aos poucos gradual organizar estrutura regras mudança " + ESTRUTURA.regras.map(plain).join(" ")});
+  CENTRO_NOTA.forEach(x => c.push({sec: "Operação", t: plain(x), k: "rh recursos humanos pessoas ti tecnologia comercial departamento médico csc diretoria " + plain(x)}));
+  CANAL.regras.forEach(x => c.push({sec: "Transparência", t: "Regra do canal: " + plain(x), k: "canal regra " + plain(x)}));
+  c.push({sec: "Transparência", t: "O que medir no canal: " + CANAL.medir.map(lc1).join("; ") + ". " + CANAL.piloto, k: "canal medir métrica teste piloto seguidores engajamento resultado " + CANAL.medir.join(" ") + " " + CANAL.piloto});
+  c.push({sec: "Transparência", t: "O que vai para cada lugar: " + CANAL.ritmo.map(x => lc1(x.q) + ", " + lc1(x.t) + " (" + lc1(x.d).replace(/\.$/, "") + ")").join("; ") + ".", k: "ritmo semana mês trimestre ingresso jogo oficial " + CANAL.ritmo.map(x => x.t + " " + x.d).join(" ")});
+  FORMACAO.trilha.forEach(x => c.push({sec: "Por que eu", t: "Na formação, " + x.n + " (" + lc1(x.q) + ", " + x.c + "): " + lc1(x.d), k: "curso formação cbf academy estudo " + x.n + " " + x.d}));
+  FORMACAO.mapa.forEach(x => c.push({sec: "Por que eu", t: "Do curso, o tema " + lc1(x.m) + " aparece neste plano em: " + lc1(x.p) + ". O curso acrescenta: " + lc1(x.a) + ".", k: "curso tema " + x.m + " " + x.p + " " + x.a}));
+  c.push({sec: "Por que eu", t: "Alguns números da trajetória do Bruno: " + PORQUE.fatos.map(f => f.v + " " + f.t).join("; ") + ".", k: "números resultados trajetória synapse alcon faturamento custos " + PORQUE.fatos.map(f => f.v + " " + f.t).join(" ")});
+  c.push({sec: "Receitas recorrentes", t: "A receita de 2025 veio de: " + DIAG.mix.map(x => x.n.toLowerCase() + " (R$ " + x.v.toLocaleString("pt-BR") + " milhões)").join("; ") + ", sobre uma receita operacional de R$ 1,073 bilhão.", k: "receita 2025 composição origem de onde veio venda atletas transmissão patrocínio " + DIAG.mix.map(x => x.n).join(" ")});
+  c.push({sec: "Receitas recorrentes", t: RECEITAS.meta.map(plain).join(" "), k: "como medir indicador despesa coberta receitas recorrentes " + RECEITAS.meta.map(plain).join(" ")});
   const df = {};
   c.forEach(x => { x.s = toks(x.k); new Set(x.s).forEach(w => df[w] = (df[w] || 0) + 1); });
   c.forEach(x => { x.tf = {}; x.s.forEach(w => x.tf[w] = (x.tf[w] || 0) + 1); });
@@ -370,13 +384,19 @@ function socialPart(q) {
   if (thanks) g = (g ? g + " " : "") + "Eu que agradeço o interesse!";
   if (bye) g = (g ? g + " " : "") + "Até mais! Se surgir outra dúvida, é só me chamar pelo botão Telê no alto da tela.";
   const rest = n.replace(/\b(ola|oi|bom dia|boa tarde|boa noite|e ai|salve)\b[,!. ]*/g, "").replace(/\btele\b[,!. ]*/, "").replace(/(tudo bem|tudo bom|como vai|td bem)[?,!. ]*/, "").replace(/(obrigad[oa]|valeu)[!. ]*/, "").replace(/(tchau|ate mais|ate logo)[!. ]*/, "").trim();
-  return {g, rest, only: toks(rest).length === 0};
+  return {g, rest, only: toks(rest).length === 0 && !INTENTS.some(i => i.re.test(rest))};
 }
 const INTENTS = [
-  {re: /(gestao de crise|comite de crise|\bcrises?\b|escandalo)/, a: () => CRISE.intro + "\n\nAs etapas são: " + CRISE.etapas.map(x => lc1(x.t) + " (" + lc1(x.q) + ")").join(", ") + ". O detalhe está na seção \"Operação\"."},
+  {re: /(diretor|diretora|diretoria|quem (e|cuida|responde|comanda)).*(financ|juridic|esg|risco|compliance|infraestrutura|comunicacao|marketing)/, a: () => { const nq = norm(LASTQ); const d = ESTRUTURA.dirs.find(x => norm(x.n).split(/[^a-z]+/).some(w => w.length > 2 && nq.includes(w.slice(0, 6)))); return d ? "Segundo o site oficial do clube, a diretoria de " + d.n + " é de " + d.p + ". Ela cuida de " + lc1(d.f) + " Com Operações ao lado, ganha " + lc1(d.o) + "\n\n" + ESTRUTURA.nota + " O desenho está na seção \"Operação\"." : ESTRUTURA.dirs.map(x => x.n + ", " + x.p).join("; ") + "."; }},
+  {re: /(de onde (veio|vem) a receita|composicao da receita|origem da receita|receita de 2025)/, a: () => "A receita de 2025 veio de: " + DIAG.mix.map(x => x.n.toLowerCase() + " (R$ " + x.v.toLocaleString("pt-BR") + " milhões)").join("; ") + ", sobre uma receita operacional de R$ 1,073 bilhão. O gráfico está na seção \"Receitas recorrentes\"."},
+  {re: /(\brh\b|recursos humanos|\bti\b|tecnologia da informacao|area comercial|diretoria comercial|departamento medico|\bmedico\b)/, a: () => CENTRO_NOTA.map(plain).join(" ") + "\n\nNo Centro de Serviços Compartilhados, a Diretoria de Operações cuidaria de: " + CENTRO_OP.map(x => lc1(x.n) + " (" + lc1(x.d).replace(/\.$/, "") + ")").join("; ") + ". O desenho está na seção \"Operação\"."},
+  {re: /(clube social)/, a: () => plain(DIAG.aberto.find(x => /Clube social/.test(x))).replace(/ \[\d+\]/g, "") + "\n\nNo plano, o clube social é um núcleo com P&L próprio a partir da terceira fase. A pergunta que esse P&L responde: " + NUCLEOS.find(x => x.n === "Clube Social").per + " O detalhe está na seção \"Operação\"."},
+  {re: /(vendas? de (atletas|jogadores)|vend\w* .*(atleta|jogador)|(atleta|jogador)\w* .*vend|saidas de (atletas|jogadores)|dependencia d)/, a: () => plain(DIAG.ruim.find(x => /venda de atletas/.test(x))).replace(/ \[\d+\]/g, "") + "\n\nAs fontes estão na seção \"Diagnóstico\", e as frentes para depender menos dessas vendas, na seção \"Receitas recorrentes\"."},
+  {re: /(\bbets?\b|apostas|patrocinador)/, a: () => plain(DIAG.ruim.find(x => /apostas/.test(x))).replace(/ \[\d+\]/g, "") + "\n\nA frente de patrocínio com entrega medida está na seção \"Receitas recorrentes\"."},
+  {re: /(gestao de crise|comite de crise|\bcrises?\b|escandalo)/, a: () => CRISE.intro + "\n\nAs etapas são: " + CRISE.etapas.map(x => lc1(x.t) + " (" + lc1(x.q) + ")").join(", ") + ".\n\nQuem participa: " + CRISE.papeis.map(x => x.n + " (" + lc1(x.d).replace(/\.$/, "") + ")").join("; ") + ". O detalhe está na seção \"Operação\"."},
   {re: /(\bcbf\b|\bcursos?\b|formacao no futebol|experiencia (no|com|em) futebol)/, nd: true, a: () => "Nas palavras do Bruno: \"" + FORMACAO.intro + "\"\n\nA trilha prevista: " + FORMACAO.trilha.map(x => x.n + " (" + lc1(x.q) + ")").join("; ") + ". O detalhe está na seção \"Por que eu\"."},
   {re: /(transparen|prestacao de contas|prestar contas|instagram|youtube|influenc|bruno do sao paulo|\bcanal\b)/, a: () => CANAL.intro + "\n\nO canal \"" + CANAL.nome + "\", com nome provisório, teria cinco séries: " + CANAL.series.map(x => x.n).join("; ") + ". " + plain(CANAL.regras[0]) + " " + plain(CANAL.regras[3]) + " As simulações estão na seção \"Transparência\"."},
-  {re: /(organograma|\bceo\b|executivo de operacoes|diretor de operacoes|diretor esportivo|hierarquia|estrutura (de gestao|do clube|ideal)|mudar (toda )?a estrutura|quem (o bruno )?responde|diretorias)/, a: () => ESTRUTURA.intro + "\n\nE a mudança é gradual: " + lc1(plain(ESTRUTURA.regras[0])) + " " + plain(ESTRUTURA.regras[1]) + " O desenho está na seção \"Operação\"."},
+  {re: /(organograma|\bceo\b|executivo de operacoes|diretor de operacoes|diretor esportivo|hierarquia|estrutura (de gestao|do clube|ideal)|mudar (toda )?a estrutura|quem (o bruno )?responde|diretorias)/, a: () => ESTRUTURA.intro + "\n\nOs diretores hoje, segundo o site oficial do clube: " + ESTRUTURA.dirs.map(x => x.n + ", " + x.p).join("; ") + ".\n\nE a mudança é gradual: " + lc1(plain(ESTRUTURA.regras[0])) + " " + plain(ESTRUTURA.regras[1]) + " O desenho está na seção \"Operação\"."},
   {re: /(associac|\bcdl\b|\bagm\b|gato mineiro|poder publico|experiencia politica)/, nd: true, a: () => "Nas palavras do Bruno: \"" + PORQUE.assocIntro + "\"\n\n" + PORQUE.assoc.map(x => "• " + x.n + ", " + lc1(x.c) + ", " + x.q + ": " + lc1(x.d)).join("\n") + "\n\nO detalhe está na seção \"Por que eu\"."},
   {re: /(ja foi feito|ja foi construido|ja existe|ja funciona|quem (ja )?passou|desprez|trabalho anterior)/, nd: true, a: () => faqA("ja foi feito")},
   {re: /(salari|remunera|pretensao|quanto (ele|o bruno) (ganha|quer|cobra)|beneficios do cargo)/, nd: true, a: () => "Remuneração e condições não fazem parte deste plano. É um assunto para conversar diretamente com o Bruno, pelo botão de WhatsApp no canto inferior da tela."},
@@ -384,11 +404,11 @@ const INTENTS = [
   {re: /(diretor de futebol|contratar jogador|elenco|tecnico|treinador|escalac|reforco|qual jogador|vender (o )?jogador)/, nd: true, a: () => faqA("futebol")},
   {re: /(nucleo|grupo|p&l|\bdre\b|budget|empresas? independente|holding|\bcsc\b|servicos compartilhados|rateio|unidades? de negocio)/, a: () => faqA("como um grupo") + "\n\nOs núcleos propostos são: " + NUCLEOS.map(x => x.n).join("; ") + ". Um Centro de Serviços Compartilhados atende a todos. O detalhe está na seção \"Operação\"."},
   {re: /(\bpit\b|integridade|compliance|armelin|etica|conflito de interesse)/, a: () => faqA("pit")},
-  {re: /(\bsite\b|portal|pagina do clube|calendario do clube|spfcplay)/, a: () => "O Bruno consultou o site oficial em dezembro de 2026, e estes são os pontos em que ele vê mais espaço para evoluir.\n\n" + SITE.itens.map(x => "• " + x.a + ". O que fazer: " + lc1(x.b) + " (" + lc1(x.q) + ").").join("\n") + "\n\nO quadro completo está na seção \"Jornada do torcedor\"."},
+  {re: /(\bsite\b|portal|pagina do clube|calendario do clube|spfcplay)/, a: () => "O Bruno consultou o site oficial em dezembro de 2026, e estes são os pontos em que ele vê mais espaço para evoluir.\n\n" + SITE.itens.map(x => "• " + x.a + ". O que fazer: " + lc1(x.b) + " (" + lc1(x.q) + ").").join("\n") + "\n\nO quadro completo está na seção \"Torcedores\"."},
   {re: /(\bsaf\b|sociedade anonima|investidor|vender o clube)/, a: () => faqA("saf")},
   {re: /(contrato|auditoria|auditar)/, a: () => faqA("contratos") + "\n\nO banco de dados de contratos aparece nas seções \"Custos e eficiência\" e \"Plano de 180 dias\"."},
   {re: /(15|20) ?%|corte|cortar|reduzir custo|reducao de custo|economi|despesa/, a: () => faqA("cortar custos") + "\n\n" + CUSTOS.prova.replace(/\*\*/g, "")},
-  {re: /(socio|socio-torcedor|socio torcedor|ticketmaster|feng|plano de socio)/, a: () => faqA("socio-torcedor") + " As ações estão nas seções \"Jornada do torcedor\" e \"Receitas recorrentes\"."},
+  {re: /(socio|socio-torcedor|socio torcedor|ticketmaster|feng|plano de socio)/, a: () => faqA("socio-torcedor") + " As ações estão nas seções \"Torcedores\" e \"Receitas recorrentes\"."},
   {re: /(naming|nome do estadio|mondelez)/, a: () => { const f = RECEITAS.frentes[0]; return f.n + ": " + f.d + " " + plain(f.c) + "\n\nDetalhes na seção \"Receitas recorrentes\"."; }},
   {re: /(estadio|morumbi|show|evento|gramado|live nation|experiencias|visita|tour)/, a: () => { const f = RECEITAS.frentes[2]; return f.n + ": " + f.d + " " + plain(f.c) + "\n\n" + plain(RECEITAS.shows) + " Detalhes na seção \"Receitas recorrentes\"."; }},
   {re: /(primeira semana|primeiro mes|primeiros 30|primeiros dias|ao chegar|comeco)/, a: () => { const f = PLANO.fases[0]; return faqA("primeira semana") + "\n\nNos " + lc1(f.w) + ", as metas principais são: " + krs(f).map(k => lc1(k.i) + " (" + k.m + ")").join("; ") + ". Detalhes na seção \"Plano de 180 dias\"."; }},
@@ -399,15 +419,16 @@ const INTENTS = [
   {re: /(quem e o bruno|quem e voce|quem escreveu|quem fez|autor|por que o bruno|por que ele|experiencia (do bruno|dele|profissional)|trajetoria|curriculo)/, nd: true, a: () => "Este plano foi escrito pelo Bruno Glória Nogueira. Nas palavras dele: \"" + PORQUE.profissional + "\"\n\nE como torcedor: \"" + PORQUE.torcedor + "\"\n\nA trajetória completa está em brunoglorianogueira.github.io, e a seção \"Por que eu\" tem as fotos de torcedor."},
   {re: /(torce|torcedor desde|paixao|sao-paulino|sao paulino|familia)/, nd: true, a: () => "Nas palavras do Bruno: \"" + PORQUE.torcedor + "\" As fotos estão na seção \"Por que eu\"."},
   {re: /divida/, a: () => "A dívida era de " + DIAG.divida.map(x => "R$ " + x.t + " milhões (" + lc1(x.l) + ")").join(", ") + ". As fontes usam definições diferentes de dívida, então o valor precisa ser confirmado com os dados internos. A renegociação fica com a área financeira; operações ajuda com contratos revistos e orçamento por núcleo. As fontes estão na seção \"Diagnóstico\"."},
-  {re: /(receita|balanco|numeros|financ|caixa)/, a: () => "Pelos números públicos: " + DIAG.kpis.slice(0, 5).map(k => k.v + " " + k.l).join("; ") + ". As fontes e a composição da receita estão na seção \"Diagnóstico\"."},
-  {re: /(o que e (este|esse) plano|sobre o plano|o que tem (aqui|nesta pagina)|o que posso perguntar|o que voce sabe)/, nd: true, a: () => "Esta página reúne uma proposta do Bruno para a área de operações do São Paulo nos primeiros 180 dias da nova gestão. São oito seções: \"Diagnóstico\", \"Jornada do torcedor\", \"Operação\", \"Custos e eficiência\", \"Receitas recorrentes\", \"Plano de 180 dias\", \"Transparência\" e \"Por que eu\". Pode me perguntar sobre qualquer uma delas."}
+  {re: /(receita|balanco|numeros|financ|caixa)/, a: () => "Pelos números públicos: " + DIAG.kpis.slice(0, 5).map(k => k.v + " " + k.l).join("; ") + ". As fontes estão na seção \"Diagnóstico\", e a composição da receita de 2025, na seção \"Receitas recorrentes\"."},
+  {re: /(o que e (este|esse) plano|sobre o plano|o que tem (aqui|nesta pagina)|o que posso perguntar|o que voce sabe)/, nd: true, a: () => "Esta página reúne uma proposta do Bruno para a área de operações do São Paulo nos primeiros 180 dias da nova gestão. São oito seções: \"Diagnóstico\", \"Operação\", \"Custos e eficiência\", \"Receitas recorrentes\", \"Plano de 180 dias\", \"Torcedores\", \"Transparência\" e \"Por que eu\". Pode me perguntar sobre qualquer uma delas."}
 ];
+let LASTQ = "";
 function answer(q) {
   if (!CHUNKS) buildChunks();
   const sp = socialPart(q);
   const pre = sp.g ? sp.g + "\n\n" : "";
-  if (sp.only) return (sp.g || "Olá!") + (/agradeco|Ate mais/i.test(norm(sp.g)) ? "" : " Em que posso ajudar? Pode perguntar sobre o diagnóstico, a jornada do torcedor, os núcleos do clube, custos, receitas ou o plano de 180 dias.");
-  const nq = norm(sp.rest || q);
+  if (sp.only) return (sp.g || "Olá!") + (/agradeco|Ate mais/i.test(norm(sp.g)) ? "" : " Em que posso ajudar? Pode perguntar sobre o diagnóstico, os torcedores, os núcleos do clube, custos, receitas ou o plano de 180 dias.");
+  const nq = norm(sp.rest || q); LASTQ = nq;
   const nf = nucFase(nq); if (nf) return pre + nf + draftOnce();
   const it = INTENTS.find(i => i.re.test(nq));
   if (it) return pre + it.a() + (it.nd ? "" : draftOnce());
@@ -415,7 +436,7 @@ function answer(q) {
   const sc = CHUNKS.c.map(x => { let s = 0; qs.forEach(w => { if (x.tf[w]) s += Math.log(1 + CHUNKS.n / CHUNKS.df[w]) * (1 + Math.log(x.tf[w])); }); return {x, s: s * (x.w || 1) / Math.sqrt(1 + x.s.length / 40)}; }).sort((a, b) => b.s - a.s);
   const WEAK = new Set(toks("bruno plano clube sao paulo spfc time gestao presidente area"));
   const strong = qs.filter(w => !WEAK.has(w));
-  if (!strong.length || !sc[0].s || strong.filter(w => sc[0].x.tf[w]).length * 2 < strong.length) return pre + "Essa pergunta vai além do que está escrito neste plano, então prefiro não arriscar uma resposta. Posso falar sobre o diagnóstico, a jornada do torcedor, os núcleos do clube, custos, receitas ou o plano de 180 dias. Para o resto, o melhor é conversar direto com o Bruno, pelo WhatsApp no canto inferior da tela.";
+  if (!strong.length || !sc[0].s || strong.filter(w => sc[0].x.tf[w]).length * 2 < strong.length) return pre + "Essa pergunta vai além do que está escrito neste plano, então prefiro não arriscar uma resposta. Posso falar sobre o diagnóstico, os torcedores, os núcleos do clube, custos, receitas ou o plano de 180 dias. Para o resto, o melhor é conversar direto com o Bruno, pelo WhatsApp no canto inferior da tela.";
   let out = "Pelo que está no plano: " + sc[0].x.t;
   const secs = [sc[0].x.sec];
   if (sc[1] && sc[1].s > sc[0].s * 0.85 && sc[1].x !== sc[0].x) { out += "\n\n" + sc[1].x.t; secs.push(sc[1].x.sec); }
