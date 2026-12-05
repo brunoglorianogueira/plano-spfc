@@ -508,25 +508,26 @@ const FORMACAO = {
 };
 const CANAL = {
   nome:"Bruno do São Paulo",
-  intro:"O programa da chapa prevê indicadores todo mês, balancetes a cada trimestre e explicação dos desvios. Esses documentos são essenciais, mas pouca gente os lê. A ideia é levar a mesma prestação de contas para onde o torcedor já está, em vídeos curtos e em linguagem simples, mostrando que o São Paulo também está sendo reconstruído fora do gramado.",
+  intro:"A prestação de contas oficial continua completa, com indicadores todo mês e balancetes a cada trimestre, como prevê o programa da chapa. O canal tem outro papel: aproximar o torcedor. É o São Paulo contado por alguém de dentro, com a camisa do clube, mostrando os bastidores, as pessoas que fazem tudo funcionar e o caminho até o Morumbi.",
   ritmo:[
-    {q:"Toda semana", t:"Bastidores e pessoas", d:"Vídeos curtos no canal, com quem faz o clube funcionar."},
-    {q:"Todo mês", t:"Metas em 3 minutos", d:"O que avançou, o que atrasou e o próximo passo."},
-    {q:"A cada trimestre", t:"Relatório explicado", d:"Os números oficiais traduzidos, com as perguntas da torcida."}
+    {q:"Toda semana", t:"Bastidores e pessoas", d:"No canal: vídeos curtos com quem faz o clube funcionar, do gramado ao escritório."},
+    {q:"Antes de cada jogo", t:"Bora pro Morumbi", d:"No canal: um funcionário diferente chama a torcida, com o link para comprar o ingresso."},
+    {q:"Todo mês e a cada trimestre", t:"Números oficiais", d:"No site e nos canais oficiais do clube: indicadores, balancetes, metas e explicação dos desvios."}
   ],
-  bio:["O dia a dia de quem trabalha para o São Paulo voltar ao seu lugar.","Operação, bastidores e prestação de contas."],
+  bio:["O São Paulo é gigante, e eu vou te mostrar por dentro.","Bastidores, gente de casa e o caminho até o Morumbi."],
   series:[
-    {k:"jogo", n:"Dia de jogo", t:"O Morumbi antes dos portões", m:"8 min", d:"O estádio por trás da festa: gramado, segurança, limpeza, bilheteria e a equipe que chega antes de todo mundo."},
-    {k:"gente", n:"Quem faz o São Paulo", t:"O dia de quem cuida do gramado", m:"6 min", d:"Entrevistas com funcionários de todas as áreas, da rouparia ao financeiro, muitos deles com décadas de casa."},
-    {k:"cafe", n:"Café com a torcida", t:"Perguntas sem filtro", m:"25 min", d:"Cafés e almoços com youtubers e influenciadores dedicados ao São Paulo, inclusive os mais críticos."},
-    {k:"metas", n:"Metas em 3 minutos", t:"O que prometemos e o que entregamos", m:"3 min", d:"O placar do mês, com as metas no verde, no amarelo e no vermelho, e o motivo de cada uma."}
+    {k:"jogo", n:"Dia de jogo", f:"estadio.jpg", t:"O Morumbi antes de os portões abrirem", m:"8 min", d:"O estádio por trás da festa: gramado, segurança, limpeza, bilheteria e a equipe que chega antes de todo mundo."},
+    {k:"gente", n:"Quem faz o São Paulo", f:"arquibancada.jpg", t:"Um dia com quem cuida do Morumbi", m:"6 min", d:"Entrevistas com funcionários de todas as áreas, da rouparia ao financeiro, muitos deles com décadas de casa."},
+    {k:"bora", n:"Bora pro Morumbi", f:"bruno-morumbi.jpg", t:"Tem jogo no sábado. Vem com a gente?", m:"0:45", d:"Antes de cada jogo em casa, um funcionário diferente chama a torcida para lotar o estádio, com o link do ingresso."},
+    {k:"loja", n:"Achados da loja", f:"camisa.jpg", t:"Camisa em super promoção, só nesta semana", m:"0:30", d:"Produtos da loja oficial em grandes promoções, com link direto e cupom do canal, para medir o que vira venda."},
+    {k:"cafe", n:"Café com a torcida", f:"campo.jpg", t:"Perguntas sem filtro", m:"25 min", d:"Cafés e almoços com youtubers e influenciadores dedicados ao São Paulo, para ouvir o que a torcida está falando."}
   ],
   regras:[
-    "**O canal é do clube.** O rosto pode ser o meu, mas a conta, as senhas e o conteúdo pertencem ao São Paulo e continuam com ele se eu sair.",
+    "**O canal é do clube.** O rosto é de uma pessoa, mas a conta, as senhas e o conteúdo pertencem ao São Paulo e continuam com ele se essa pessoa sair.",
     "**Feito com as áreas.** Pauta e aprovação junto com Comunicação e Marketing, e consulta ao Jurídico e ao Compliance quando o tema pedir.",
     "**Nada que atrapalhe o time.** Contratações, vestiário, lesões, negociações em andamento e dados pessoais ficam de fora.",
-    "**A verdade inteira.** O que não deu certo também aparece. Convidados perguntam o que quiserem, sem pagamento e sem roteiro combinado."
+    "**Cada coisa no seu lugar.** O canal aproxima e convida. Números, metas e atrasos ficam na prestação de contas oficial, que segue completa."
   ],
   piloto:"Começar pequeno: oito semanas de teste, depois dos primeiros 30 dias e com a aprovação do Presidente, do CEO e da Comunicação. Ao final, a decisão de continuar, ajustar ou encerrar sai dos números.",
-  medir:["Quantas pessoas assistem até o fim","Perguntas da torcida respondidas","Tom dos comentários ao longo do tempo","Interesse gerado em sócio, visitas e lojas"]
+  medir:["Seguidores e alcance, semana a semana","Engajamento: curtidas, comentários, compartilhamentos e salvamentos","Visualizações e quanto do vídeo as pessoas assistem","Cliques nos links de ingresso e da loja","Ingressos e produtos vendidos pelo link ou pelo cupom do canal","Novos sócios-torcedores que chegaram pelo canal"]
 };
