@@ -552,7 +552,7 @@ body.chat-open .wa{display:none}
 .lgpd{margin:14px 0;padding:12px 16px;border-left:4px solid var(--red);background:var(--gray);border-radius:0 10px 10px 0;font-size:14px;font-weight:500}
 .faq details{border-bottom:1px solid var(--line);padding:12px 0} .faq summary{cursor:pointer;font-weight:600}
 .faq details p{margin:8px 0 0;color:#47474C;font-size:14.5px}
-.legado>p{max-width:860px}
+.legado>p{max-width:none}
 .selecao{margin:18px 0}
 @media (max-width:1000px){.naoceo,.csc-ent>div{grid-template-columns:1fr}}
 .naoceo p,.naoceo strong{color:#161617} .lgpd{color:#161617}
