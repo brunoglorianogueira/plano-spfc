@@ -537,3 +537,25 @@ body.chat-open .wa{display:none}
 .crise-box .flow li{color:#fff}
 .o-cons h4{margin-bottom:24px} .o-cons ul{max-height:none;gap:12px} .o-cons li{padding:12px 14px} .o-cons p{margin-top:20px}
 .o-cons li{padding:16px 14px}
+/* v11: aviso, alçadas, legado, FAQ, inclusão, LGPD */
+.aviso-top{background:#FFF4D6;border-bottom:1px solid #E9D49A;color:#4A3A10;font-size:13px;line-height:1.45}
+.aviso-top .wrap{padding-top:9px;padding-bottom:9px}
+.js .estatico{display:none}
+.aviso-num{font-size:13px;color:#4A3A10;background:#FFF4D6;border:1px solid #E9D49A;border-radius:10px;padding:10px 14px;margin:14px 0}
+.naoceo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.naoceo p{background:var(--gray);border-radius:12px;padding:14px 16px;margin:0;font-size:14px}
+.ptab.alc td{font-size:13.5px}
+.csc-ent{margin-top:14px;border:1px dashed #A8A8AE;border-radius:12px;padding:14px 16px;background:#F4F4F5}
+.csc-ent h4{margin:0 0 10px;font-size:14px;color:#47474C}
+.csc-ent>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.csc-ent>div>div{font-size:13px;color:#47474C} .csc-ent b{display:block;color:#161617;margin-bottom:2px}
+.lgpd{margin:14px 0;padding:12px 16px;border-left:4px solid var(--red);background:var(--gray);border-radius:0 10px 10px 0;font-size:14px;font-weight:500}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0} .faq summary{cursor:pointer;font-weight:600}
+.faq details p{margin:8px 0 0;color:#47474C;font-size:14.5px}
+.legado>p{max-width:860px}
+.selecao{margin:18px 0}
+@media (max-width:1000px){.naoceo,.csc-ent>div{grid-template-columns:1fr}}
+.naoceo p,.naoceo strong{color:#161617} .lgpd{color:#161617}
+.csc-ent{text-align:left}
+.faq details p{color:#CFCFD4}
+@media (min-width:1001px){.regras:has(li:nth-child(5)){grid-template-columns:repeat(5,1fr)}}
