@@ -66,6 +66,7 @@ const DIAG = {
   aberto:[
     "**Naming rights**: a Mondelez não renovou, e ainda não há substituto anunciado para 2027. [8]",
     "**Ticketmaster**: assume a bilheteria em 1º de janeiro de 2027 e o sócio-torcedor, pela previsão, em 31 de março. [11]",
+    "**Clube social**: não há números públicos de receita e despesa. O programa da chapa propõe contas próprias e que ele deixe de depender de aportes, o que indica que hoje não se sustenta sozinho. O resultado real só aparece com os dados internos. [15]",
     "**Dados internos**: custos por área, contratos e processos só serão conhecidos na transição e na auditoria."
   ],
   fontes:[
@@ -170,19 +171,17 @@ const NUCLEOS = [
 const CENTRO = [
   {n:"Finanças", d:"Orçamento e P&L de cada núcleo, contabilidade, impostos e pagamentos."},
   {n:"Jurídico", d:"Contratos, contencioso e apoio às negociações."},
-  {n:"Infraestrutura", d:"Manutenção, limpeza, segurança e obras do estádio, dos CTs e do clube social."},
+  {n:"Infraestrutura", d:"Manutenção, limpeza, segurança, obras e suprimentos (compras e insumos) do estádio, dos CTs e do clube social."},
   {n:"Comunicação", d:"Imprensa, canais oficiais, site e redes de todos os núcleos."},
-  {n:"Marketing", d:"Marca, campanhas, patrocínios e sócio-torcedor."}
+  {n:"Marketing", d:"Marca, campanhas, patrocínios, sócio-torcedor e CRM."}
 ];
 const CENTRO_OP = [
-  {n:"Suprimentos", d:"Compras e contratos com fornecedores, com alçadas de aprovação, para todas as áreas."},
-  {n:"Comercial", d:"Preço e venda de ingressos, espaços e produtos, junto com Marketing."},
+  {n:"Comercial", d:"Preço e venda de ingressos, espaços, produtos, experiências e eventos internos, junto com Marketing."},
   {n:"Tecnologia e dados", d:"Sistemas integrados, painel de gestão e base única do torcedor."},
   {n:"Pessoas", d:"Contratação, folha, desenvolvimento e avaliação."}
 ];
 const CENTRO_NOTA = [
-  "**Onde estão RH, TI e Comercial?** Essas funções existem no dia a dia do clube, mas não aparecem como diretorias no site oficial. A proposta é que, no início, fiquem com a Diretoria de Operações, cada uma com um gestor próprio. Se o tamanho e a importância pedirem, o Presidente pode transformá-las em diretorias. Quem responde por cada uma hoje é uma das primeiras perguntas da transição.",
-  "**E o departamento médico?** Fica com a área Esportiva, porque atende os atletas do profissional, de Cotia e do feminino, com autonomia nas decisões clínicas."
+  "**Onde estão RH, TI e Comercial?** Essas funções existem no dia a dia do clube, mas não aparecem como diretorias no site oficial. A proposta é que, no início, fiquem com a Diretoria de Operações, cada uma com um gestor próprio. Se o tamanho e a importância pedirem, o Presidente pode transformá-las em diretorias. Quem responde por cada uma hoje é uma das primeiras perguntas da transição. O departamento médico fica com a área Esportiva, porque atende os atletas do profissional, de Cotia e do feminino, com autonomia nas decisões clínicas."
 ];
 const PL = [
   {t:"Receitas próprias", d:"O que o núcleo vende para fora: ingresso, show, camisa, mensalidade.", v:100, k:"tot"},
@@ -283,7 +282,7 @@ const PLANO = {
           A:["Entregar o diagnóstico, com as decisões que ele pede","Escolher cinco ganhos rápidos para a fase seguinte"],
           kr:[{i:"50 maiores contratos no banco de dados, com dono, valor e vencimento", b:"A apurar", m:"100%", x:1},{i:"Base de custos de 2026 aprovada, por área", b:"Não há", m:"Até o dia 30", x:1}]},
         {n:"Centro de Serviços Compartilhados (CSC)", s:"Entender como as áreas de apoio atendem aos núcleos",
-          P:["Conhecer a rotina de finanças, jurídico, infraestrutura, comunicação, marketing, suprimentos, comercial, tecnologia e pessoas","Levantar equipe, sistemas e custo de cada área","Perguntar aos núcleos o que funciona bem e o que atrasa no atendimento","Identificar atividades repetidas em mais de um núcleo","Escolher e mapear dois processos críticos, como compras e contas a pagar"],
+          P:["Conhecer a rotina de finanças, jurídico, infraestrutura, comunicação, marketing, comercial, tecnologia e pessoas","Levantar equipe, sistemas e custo de cada área","Perguntar aos núcleos o que funciona bem e o que atrasa no atendimento","Identificar atividades repetidas em mais de um núcleo","Escolher e mapear dois processos críticos, como compras e contas a pagar"],
           C:["Validar o mapa dos processos com quem executa"],
           kr:[{i:"Áreas com equipe, sistemas e custo levantados", b:"A apurar", m:"100%"},{i:"Processos críticos mapeados e validados", b:"A apurar", m:"2"}]},
         {n:"Futebol Profissional Masculino", s:"Entender o que o futebol precisa da operação",
@@ -416,12 +415,12 @@ const PLANO = {
 
 /* ---------- Por que eu ---------- */
 const PORQUE = {
-  video:"", /* quando o vídeo estiver pronto: "assets/video-bruno.mp4" */
+  video:"https://youtu.be/MY2-veKdeRM", /* vídeo de teste: trocar pelo link oficial */
   torcedor:"Sou mineiro, de uma família de atleticanos, e escolhi o São Paulo quando tinha aproximadamente 10 anos, em uma das épocas mais vencedoras do clube, a do São Paulo de Telê Santana. Cresci com a camisa tricolor, e aos 18, assim que pude viajar sozinho, fui conhecer o Morumbi. Hoje divido essa paixão com a minha esposa, também são-paulina, assim como a família dela. Ver o clube passar por esta fase dói. E é por isso que eu não quero mais só assistir: quero ajudar a reconstruí-lo, contando com toda a minha experiência profissional e acadêmica.",
-  profissional:"Há quase 20 anos estruturo operações e equipes comerciais em saúde, varejo óptico e distribuição. Fui COO por 16 anos de um distribuidor que foi o maior distribuidor Alcon do Brasil (2012 a 2016); fui franqueado de duas lojas de uma rede da EssilorLuxottica; e fui COO de uma consultoria que organizou mais de 250 encontros científicos em mais de 20 cidades para a indústria farmacêutica. Sou formado em Ciência da Computação, com mestrado em Administração, e acredito numa ordem para implantar mudanças: primeiro pessoas, depois processos, por fim tecnologia.",
+  profissional:"Há quase 20 anos estruturo operações e equipes comerciais em saúde, varejo óptico e distribuição. Fui COO por 16 anos de um distribuidor que foi o maior distribuidor Alcon do Brasil (2012 a 2016); fui franqueado de duas lojas de uma rede da EssilorLuxottica; e fui COO de uma consultoria que organizou mais de 250 encontros científicos em mais de 20 cidades para a indústria farmacêutica. Sou formado em Ciência da Computação, com pós-graduação pela FDC e mestrado em Administração, e acredito numa ordem para implantar mudanças: primeiro pessoas, depois processos, por fim tecnologia.",
   fatos:[
     {v:"−27%", t:"de despesas na Synapse, de um ano para o outro (2024 contra 2025)", u:"Custos"},
-    {v:"#1", t:"distribuidor Alcon do Brasil de 2012 a 2016, com +72% de faturamento nos meus três primeiros anos", u:"Receita"},
+    {v:"#1", t:"maior distribuidor Alcon do Brasil de 2012 a 2016, com +72% de faturamento nos meus três primeiros anos", u:"Receita"},
     {v:"250+", t:"eventos operados em mais de 20 cidades, com NPS acima de 85", u:"Eventos"},
     {v:"6 → 3 dias", t:"no prazo de entrega, com a reposição automatizada de mais de 8.600 itens", u:"Processos"}
   ],
@@ -505,7 +504,7 @@ const FORMACAO = {
     {q:"Depois", n:"Gestão de Centros de Treinamento", c:"40 horas, on-line", d:"Estrutura, uso e manutenção dos CTs, para apoiar melhor a Barra Funda e Cotia.", u:"https://cbfacademy.com.br/escola-gestao-e-negocios/gestao-de-ct-em-clubes-de-futebol/"},
     {q:"Mais à frente", n:"CBF Masters", c:"Programa internacional", d:"Para líderes com pelo menos cinco anos de experiência na indústria do futebol. É um objetivo de longo prazo.", u:"https://cbfacademy.com.br/master/cbf-masters/"}
   ],
-  mapaIntro:"Usei o programa do curso de Gestão de Futebol como roteiro, para conferir se este plano cobre o que um gestor de clube precisa dominar, e para mostrar o que ainda quero aprofundar.",
+  mapaIntro:"Do programa do curso de Gestão de Futebol, estes são os temas que mais valorizo e que já fazem parte da minha trajetória em operações, gestão e associações. Ao lado, onde cada um aparece neste plano e o que o curso acrescenta para o futebol.",
   mapa:[
     {m:"Estrutura, governança e organização", p:"Estrutura de gestão e regras do grupo", h:"operacao", a:"Regras e funcionamento das federações e ligas"},
     {m:"Planejamento estratégico e inovação", p:"Plano de 180 dias, com ciclo PDCA e metas", h:"plano", a:"O equilíbrio entre resultado esportivo e econômico"},
@@ -540,5 +539,5 @@ const CANAL = {
     "**Cada coisa no seu lugar.** O canal aproxima e convida. Números, metas e atrasos ficam na prestação de contas oficial, que segue completa."
   ],
   piloto:"Começar pequeno: oito semanas de teste, depois dos primeiros 30 dias e com a aprovação do Presidente e da Comunicação. Ao final, a decisão de continuar, ajustar ou encerrar sai dos números.",
-  medir:["Seguidores e alcance, semana a semana","Engajamento: curtidas, comentários, compartilhamentos e salvamentos","Visualizações e quanto do vídeo as pessoas assistem","Cliques nos links de ingresso e da loja","Ingressos e produtos vendidos pelo link ou pelo cupom do canal","Novos sócios-torcedores que chegaram pelo canal"]
+  medir:["Seguidores e alcance, semana a semana","Engajamento: curtidas, comentários, compartilhamentos e salvamentos","Visualizações e quanto do vídeo as pessoas assistem","Cliques nos links de ingresso e da loja","Ingressos e produtos vendidos pelo link ou pelo cupom do canal","Novos sócios-torcedores que chegaram pelo canal","Avaliação da Presidência e dos Conselhos sobre a exposição do clube no canal"]
 };

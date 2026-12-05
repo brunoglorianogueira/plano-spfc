@@ -86,6 +86,7 @@ const RODA = `<svg class="roda" viewBox="0 0 240 240" role="img" aria-label="Cic
 
 /* Simulação do canal: fotos reais do Morumbi, sem fotos de terceiros */
 const ROT = {jogo: "Jogo", gente: "Gente", bora: "Ingressos", loja: "Loja", cafe: "Café"};
+const ytId = u => (String(u).match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
 function rodaCrise() {
   const rot = {"Presidente": ["Presidente"], "Comunicação": ["Comuni-", "cação"], "Jurídico": ["Jurídico"], "ESG, Riscos e Compliance": ["ESG e", "Compliance"], "Operações": ["Operações"], "Área envolvida": ["Área", "envolvida"]};
   const ord = ["Presidente", "Comunicação", "Jurídico", "Área envolvida", "ESG, Riscos e Compliance", "Operações"];
@@ -93,10 +94,10 @@ function rodaCrise() {
   const pos = ord.map((n, i) => { const a = (-90 + i * 60) * Math.PI / 180; return {n, x: cx + R * Math.cos(a), y: cy + R * Math.sin(a)}; });
   const txt = (l, x, y, cor, tam) => l.map((t, j) => `<text x="${x}" y="${y + (j - (l.length - 1) / 2) * (tam + 3) + tam / 3}" fill="${cor}" font-size="${tam}" text-anchor="middle">${esc(t)}</text>`).join("");
   return `<svg class="roda-svg" viewBox="0 0 420 410" role="img" aria-label="O Comitê de Gestão de Crise no centro, com Operações, Comunicação, Jurídico, ESG e Compliance e a área envolvida ao redor. O Presidente fica fora do círculo e decide nos casos graves.">
-    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="4 6"/>
-    ${pos.map(p => `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#fff" stroke-width="2" ${p.n === "Presidente" ? 'stroke-dasharray="6 5"' : ""}/>`).join("")}
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#C4C4C9" stroke-width="2" stroke-dasharray="4 6"/>
+    ${pos.map(p => `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="#8A8A90" stroke-width="2" ${p.n === "Presidente" ? 'stroke-dasharray="6 5"' : ""}/>`).join("")}
     <g font-family="Sora,sans-serif" font-weight="700">
-    <circle cx="${cx}" cy="${cy}" r="74" fill="#fff"/>${txt(["Comitê", "de Crise"], cx, cy - 8, "#A3132B", 17)}<text x="${cx}" y="${cy + 30}" fill="#47474C" font-size="11.5" font-weight="600" text-anchor="middle">reunião mensal</text>
+    <circle cx="${cx}" cy="${cy}" r="74" fill="#A3132B"/>${txt(["Comitê", "de Crise"], cx, cy - 8, "#fff", 17)}<text x="${cx}" y="${cy + 30}" fill="#FFE1E5" font-size="11.5" font-weight="600" text-anchor="middle">reunião mensal</text>
     ${pos.map(p => `<circle cx="${p.x}" cy="${p.y}" r="47" fill="${p.n === "Presidente" ? "url(#ouro)" : "#1A1A1C"}" stroke="#fff" stroke-width="${p.n === "Presidente" ? 3 : 0}"/>${txt(rot[p.n], p.x, p.y, "#fff", 12.5)}`).join("")}
     </g><defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#83511B"/><stop offset="1" stop-color="#AD7631"/></linearGradient></defs></svg>`;
 }
@@ -155,8 +156,6 @@ const VIEWS = {
         ${cols("Público médio no estádio", "mil torcedores por jogo", DIAG.publico, "[9]")}
         ${cols("Sócios-torcedores", "mil sócios", DIAG.socios, "[6] [7]")}
       </div>
-      <div class="mix"><h3>De onde veio a receita de 2025</h3>${hbars(DIAG.mix, DIAG.mixTotal)}
-      <p class="note">Sobre uma receita operacional de R$ 1,073 bilhão. "Outras receitas" é a diferença até o total, e inclui premiações, clube social e demais fontes. Fonte [1]</p></div>
       <div class="reads">
         <div class="read bad"><h3>O que exige atenção</h3><ul>${lis(DIAG.ruim)}</ul></div>
         <div class="read good"><h3>O que joga a favor</h3><ul>${lis(DIAG.bom)}</ul></div>
@@ -176,7 +175,7 @@ const VIEWS = {
     <p class="lead">Futebol, formação, estádio, varejo e clube social são negócios muito diferentes. A proposta é funcionar como uma <strong>holding com um Centro de Serviços Compartilhados (CSC)</strong>: cada núcleo tem líder, orçamento e P&amp;L próprios, como se fosse uma empresa independente, e o CSC presta serviços a todos. Assim dá para analisar cada núcleo em separado e entender o que pode melhorar.</p>
     <p>O programa da chapa já prevê isso para o clube social, com contas próprias e serviços compartilhados rateados por critérios claros. A ideia aqui é estender a mesma lógica aos outros núcleos, <strong>aos poucos e dentro da estrutura que já existe</strong>. O desenho dos núcleos mostra o destino, e não o primeiro passo.</p></div>
     <div class="track"><h3>A estrutura de gestão</h3><p>${esc(ESTRUTURA.intro)}</p>
-    <div class="org"><div class="o-cons"><h4>Conselhos</h4><ul>${ESTRUTURA.conselhos.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p>Orientam, aprovam e fiscalizam, conforme o Estatuto.</p></div>
+    <div class="org"><div class="o-cons"><h4>Conselhos</h4><ul>${ESTRUTURA.conselhos.map(x => `<li>${esc(x).replace(/^Conselho /, "Conselho<br>")}</li>`).join("")}</ul><p>Orientam, aprovam e fiscalizam, conforme o Estatuto.</p></div>
       <div class="o-main"><div class="o-box"><b>Presidente</b><span>Direção e representação do clube, com as diretorias respondendo diretamente a ele</span></div>
       <div class="o-dir"><h4>Diretoria</h4><div class="o-exec"><div class="o-box"><em class="vaga">Cadeira vaga hoje</em><b>Diretor Esportivo</b><span>${esc(ESTRUTURA.futebol)}</span></div><div class="o-box eu cobre"><em>A cadeira que proponho ocupar</em><b>Diretor de Operações</b><span>${esc(ESTRUTURA.operacoes)}</span></div></div>
       <p class="o-cap">Diretorias que já existem</p><div class="o-dirs">${ESTRUTURA.dirs.map(x => `<span><b>${esc(x.n)}</b><small>${esc(x.p)}</small></span>`).join("")}</div></div></div></div>
@@ -214,6 +213,8 @@ const VIEWS = {
   "receitas": () => `
     <div class="prose"><span class="eyebrow">Receitas recorrentes</span><h2>Vender atletas por estratégia, e não por necessidade</h2>
     <p class="lead">${esc(RECEITAS.intro)}</p></div>
+    <div class="mix"><h3>De onde veio a receita de 2025</h3>${hbars(DIAG.mix, DIAG.mixTotal)}
+    <p class="note">Sobre uma receita operacional de R$ 1,073 bilhão. "Outras receitas" é a diferença até o total, e inclui premiações, clube social e demais fontes. Fonte [1], na lista do Diagnóstico.</p></div>
     <div class="track frentes"><h3>Frentes de operações</h3><div class="areas">${RECEITAS.frentes.map(f => `<article class="area${f.tag ? " top" : ""}">${f.tag ? `<span class="tag">${esc(f.tag)}</span>` : ""}<h3>${esc(f.n)}</h3><p>${esc(f.d)}</p><div class="g"><b>Por que importa</b>${esc(f.c)}</div></article>`).join("")}</div></div>
     <div class="track"><h3>Cenário atual</h3><div class="duo">
       <div class="mix"><h3>O que já cresceu entre 2024 e 2025</h3><div class="pares">${RECEITAS.evolucao.map(e => `<div><b>${esc(e.n)}</b>${[["2024", e.a], ["2025", e.b]].map(([y, v], i) => `<div class="hb${i ? " hl" : " soft"}"><span>${y}</span><div><i style="width:${(v / 118.9 * 100).toFixed(1)}%"></i></div><b>${brl(v)}</b></div>`).join("")}</div>`).join("")}</div><p class="sm">${md(RECEITAS.shows)}</p></div>
@@ -223,7 +224,7 @@ const VIEWS = {
         <p class="sm fine">Conta simples: número de sócios vezes R$ ${RECEITAS.simRec.toLocaleString("pt-BR")} por ano, a média estimada com dados públicos. Não é projeção: a receita por sócio muda conforme os planos.</p></div>
     </div>
     </div>
-    <div class="track"><h3>Como medir</h3><div class="medir">${RECEITAS.meta.map(x => `<p>${md(x)}</p>`).join("")}</div></div>`,
+    <div class="track"><h3>Como medir</h3><div class="medir ouro">${RECEITAS.meta.map(x => `<p>${md(x)}</p>`).join("")}</div></div>`,
 
   "plano": () => `
     <div class="prose"><span class="eyebrow">Plano de 180 dias</span><h2 class="um">Escopo da liderança de operações e plano para os primeiros 180 dias</h2>
@@ -243,21 +244,21 @@ const VIEWS = {
     <div class="prose"><span class="eyebrow">Transparência</span><h2>Mostrar o trabalho faz parte do trabalho</h2><p class="lead">${esc(CANAL.intro)}</p></div>
     <div class="track"><h3>O que vai para cada lugar</h3><div class="ritmo">${CANAL.ritmo.map(x => `<div><small>${esc(x.q)}</small><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join("")}</div></div>
     <div class="track"><h3>O canal "${esc(CANAL.nome)}"</h3><p>O nome dá ao canal o jeito de uma pessoa: alguém de dentro, com a camisa do clube, mostrando o São Paulo como ele é. O nome é provisório, e o rosto pode ser o de quem assumir a função. A conta seria do clube, criada e administrada com Comunicação e Marketing, no Instagram e no YouTube. As telas abaixo são uma <strong>simulação</strong>, feita com fotos ilustrativas: o canal ainda não existe.</p>
-    <div class="canal">${telaInsta()}${telaYT()}</div><p class="credito">Fotos: Morumbi, acervo do autor; túnel, gramado e estúdio, Unsplash (licença gratuita), sem relação com o São Paulo.</p></div>
+    <div class="canal">${telaInsta()}${telaYT()}</div><p class="credito">Fotos: Morumbi, acervo do autor; estádio lotado, TNT Sports (Instagram); camisa, Centauro; túnel, gramado e estúdio, Unsplash (licença gratuita), sem relação com o São Paulo.</p></div>
     <div class="track"><h3>As cinco séries</h3><div class="series">${CANAL.series.map(x => `<article>${cena(x)}<div><h4>${esc(x.n)}</h4><p>${esc(x.d)}</p></div></article>`).join("")}</div></div>
     ${regras("Quatro regras para o canal", CANAL.regras)}
     <div class="duo2"><div class="track"><h3>Começar com um teste</h3><div class="cinza"><p>${esc(CANAL.piloto)}</p></div></div><div class="track"><h3>O que medir</h3><div class="cinza"><ul>${CANAL.medir.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`,
 
   "porque": () => `
     <div class="prose"><span class="eyebrow">Por que eu</span><h2>Um executivo de operações, um torcedor desde criança</h2></div>
-    ${PORQUE.video ? `<video class="vid" controls playsinline preload="metadata" src="${esc(PORQUE.video)}"></video>` : ""}
+    ${PORQUE.video ? (ytId(PORQUE.video) ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(PORQUE.video)}?rel=0" title="Vídeo de apresentação do Bruno" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : `<video class="vid" controls playsinline preload="metadata" src="${esc(PORQUE.video)}"></video>`) : ""}
     <div class="prof"><div class="pcard"><h3>O profissional</h3><p>${esc(PORQUE.profissional)}</p><p><a href="${PORQUE.portfolio}" target="_blank" rel="noopener">Conheça a minha trajetória completa →</a></p></div>
     <dl>${PORQUE.fatos.map(f => `<div><dt><small>${esc(f.u)}</small>${esc(f.v)}</dt><dd>${esc(f.t)}</dd></div>`).join("")}</dl></div>
     <div class="assoc"><h3>Mais de dez anos em diretorias de associações</h3><p>${esc(PORQUE.assocIntro)}</p><div>${PORQUE.assoc.map(x => `<article><b>${esc(x.n)}</b><span>${esc(x.c)} · ${esc(x.q)}</span><p>${esc(x.d)}</p></article>`).join("")}</div></div>
     <div class="track"><h3>Compromisso com a formação no futebol</h3><p>${esc(FORMACAO.intro)}</p>
     <ol class="trilha">${FORMACAO.trilha.map(x => `<li><small>${esc(x.q)}</small><b><a href="${x.u}" target="_blank" rel="noopener">${esc(x.n)}</a></b><span>${esc(x.c)}</span><p>${esc(x.d)}</p></li>`).join("")}</ol></div>
-    <div class="track"><h3>O que um gestor de clube estuda, e onde isso está neste plano</h3><p class="sm">${esc(FORMACAO.mapaIntro)}</p>
-    <div class="tbl-wrap"><table class="ptab"><thead><tr><th>Tema do curso</th><th>Onde aparece neste plano</th><th>O que quero aprofundar</th></tr></thead><tbody>${FORMACAO.mapa.map(x => `<tr><td class="e">${esc(x.m)}</td><td><a href="#${x.h}">${esc(x.p)}</a></td><td>${esc(x.a)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="track"><h3>Pontos do curso que valorizo e que já trago da minha experiência profissional e acadêmica</h3><p class="sm">${esc(FORMACAO.mapaIntro)}</p>
+    <div class="tbl-wrap"><table class="ptab"><thead><tr><th>Tema do curso</th><th>Onde aparece neste plano</th><th>O que o curso acrescenta</th></tr></thead><tbody>${FORMACAO.mapa.map(x => `<tr><td class="e">${esc(x.m)}</td><td><a href="#${x.h}">${esc(x.p)}</a></td><td>${esc(x.a)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">Temas resumidos a partir do programa público do curso, consultado em 4 de dezembro de 2026. A ordem da trilha depende das turmas abertas e da rotina do clube. Não tenho vínculo com a CBF Academy.</p></div>
     <div class="photos">${PORQUE.fotos.filter(f => !f.wide).map(foto).join("")}</div>
     <div class="torc-g">${PORQUE.fotos.filter(f => f.wide).map(foto).join("")}<div class="torc"><h3>O torcedor</h3><p>${esc(PORQUE.torcedor)}</p></div></div>
