@@ -9,11 +9,11 @@ const BASES = [
   {t:"Um ponto de partida", d:"O plano foi construído com **informações públicas** e com ideias da minha experiência em operações. Um **diagnóstico inicial**, com os dados internos, é necessário para adequá-lo à realidade do clube."},
   {t:"Respeito ao que já foi construído", d:"Muita gente dedicou anos ao São Paulo, e muito do que o clube tem hoje vem desse trabalho. O plano parte do que **já funciona**, ouve quem conhece a casa e só propõe mudar o que os dados mostrarem que pode melhorar."},
   {t:"Integridade desde o primeiro dia", d:"Tudo aqui precisa caber no **Programa de Integridade Tricolor (PIT)**. A proposta é trabalhar ao lado da Diretoria de ESG, Riscos e Compliance, hoje conduzida por Roberto Armelin, e contar com a orientação dela em contratos, fornecedores e processos."},
-  {t:"Operações, e não futebol", d:"A intenção **não é ocupar o cargo de Diretor de Futebol**, nem atuar como especialista em transferências. É desenhar operações e ajudar o Presidente e o CEO na gestão do grupo, para que o futebol e as outras áreas funcionem melhor."}
+  {t:"Operações, e não futebol", d:"A intenção **não é ocupar o cargo de Diretor de Futebol**, nem atuar como especialista em transferências. É desenhar operações e ajudar o Presidente e a Diretoria na gestão do grupo, para que o futebol e as outras áreas funcionem melhor."}
 ];
 const PILARES = [
   {k:"Pilar 1", t:"Reestruturação financeira", d:"Dívida mais longa e mais barata, orçamento cumprido e contratos de serviço revistos.", o:"Orçamento por núcleo, contratos renegociados e um painel que mostra, mês a mês, se o gasto está caindo."},
-  {k:"Pilar 2", t:"Reforma administrativa", d:"CEO e diretoria de mercado, com metas e avaliação de desempenho.", o:"Processos, rotinas e indicadores claros, para que esses profissionais trabalhem bem desde o primeiro dia."},
+  {k:"Pilar 2", t:"Reforma administrativa", d:"Profissionais de mercado na diretoria, com metas e avaliação de desempenho.", o:"Processos, rotinas e indicadores claros, para que esses profissionais trabalhem bem desde o primeiro dia."},
   {k:"Pilar 3", t:"Cultura de responsabilidade", d:"Cada decisão considera o impacto no futuro do clube, com prestação de contas, inclusive dos desvios.", o:"Contratos e despesas organizados para a auditoria dos 100 dias, e os dados prontos para os relatórios trimestrais."}
 ];
 const CAMINHO = [
@@ -50,20 +50,21 @@ const DIAG = {
   ],
   ruim:[
     "**Um 2026 mais difícil**: a dívida voltou a passar de R$ 1 bilhão, houve atraso de direitos de imagem, e a chapa estima fechar o ano perto de R$ 1,3 bilhão. [3] [4] [14]",
-    "**Dependência da venda de atletas**: sem ela, a receita de 2025 teria ficado perto de R$ 790 milhões, para R$ 1,016 bilhão de despesas. [1]",
+    "**Dependência da venda de atletas**: sem ela, a receita de 2025 teria ficado perto de R$ 790 milhões, para R$ 1,016 bilhão de despesas. Em 2026, 18 jogadores deixaram o elenco profissional só até março, mas, até novembro, apenas três negociações renderam dinheiro (as vendas de Rodriguinho e Ferraresi e o empréstimo de Alan Franco), perto de R$ 40 milhões. É muito abaixo dos R$ 283,8 milhões de 2025 e da meta de R$ 180 milhões do orçamento, e mostra o risco de depender dessa receita. [1] [23] [24] [25]",
+    "**Patrocínio de apostas**: uma parte importante da receita de patrocínio vem de casas de apostas, a começar pelo patrocinador principal. Com a medida provisória que proibiu as bets, será preciso buscar novos patrocinadores para cobrir essa perda. [5] [14]",
+    "**Menos sócios-torcedores**: o programa caiu de 48,3 mil sócios em janeiro para 38,6 mil em dezembro de 2026, quase 10 mil a menos. [6] [7]",
     "**Governança em transição**: troca de presidente no meio do mandato e contas de 2025 reprovadas no Conselho, por 210 votos a 24. [1]",
     "**Público em queda**: a média no estádio caiu de 45,6 mil em 2024 para 37,3 mil em 2025. A de 2026 tende a fechar menor: a parcial de maio era de 26,6 mil pagantes, num ano difícil dentro e fora de campo. [9] [10]"
   ],
   bom:[
     "**A receita tem força**: direitos de transmissão, patrocínio, estádio e sócio-torcedor somaram mais de R$ 540 milhões em 2025. [1]",
     "**O estádio virou plataforma de eventos**: o contrato com a Live Nation vai até 2031 e prevê obras que reduzem o tempo de desmontagem dos shows. [12] [13]",
-    "**Cotia e o futebol feminino entregam**: a base segue formando atletas, e o time feminino foi campeão brasileiro em 2026. [2] [14]",
+    "**Cotia e o futebol feminino entregam**: a base segue formando atletas, e o time feminino foi campeão brasileiro em 2026. Uma ressalva: ainda não se sabe se essas operações se pagam sozinhas, e o P&L de cada núcleo vai mostrar isso. [2] [14]",
     "**Um programa claro**: 42 propostas publicadas, com prazos e compromisso de prestar contas. A chapa elegeu 60 dos 100 conselheiros em disputa. [15]",
     "**Trabalho em andamento**: o Programa de Integridade Tricolor, as 22 lojas SAO e o acordo com a Ticketmaster são bases já montadas, para aproveitar. [11] [17] [18]"
   ],
   aberto:[
     "**Naming rights**: a Mondelez não renovou, e ainda não há substituto anunciado para 2027. [8]",
-    "**Patrocínio de apostas**: a medida provisória que proibiu as bets criou insegurança sobre o principal patrocinador. [5] [14]",
     "**Ticketmaster**: assume a bilheteria em 1º de janeiro de 2027 e o sócio-torcedor, pela previsão, em 31 de março. [11]",
     "**Dados internos**: custos por área, contratos e processos só serão conhecidos na transição e na auditoria."
   ],
@@ -89,7 +90,10 @@ const DIAG = {
     ["São Paulo FC: site oficial, consultado em 2/12/2026","https://www.saopaulofc.net/"],
     ["Palmeiras: site oficial, com experiências e tour do centro de treinamento","https://palmeiras.com.br/"],
     ["Manchester City: tour do estádio e da academia de formação","https://www.mancity.com/tours/manchester-city-stadium-and-city-football-academy-tour-details"],
-    ["FC Barcelona: tour da Ciutat Esportiva Joan Gamper","https://www.fcbarcelona.com/en/club/news/3895363/fc-barcelona-launches-new-tour-of-ciutat-esportiva-joan-gamper"]
+    ["FC Barcelona: tour da Ciutat Esportiva Joan Gamper","https://www.fcbarcelona.com/en/club/news/3895363/fc-barcelona-launches-new-tour-of-ciutat-esportiva-joan-gamper"],
+    ["UOL: R$ 19,3 milhões com negociações até setembro, para a meta de R$ 180,3 milhões","https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/05/sao-paulo-fatura-r-19-mi-com-negociacoes-e-fica-longe-da-meta-de-r-180-mi.ghtm"],
+    ["ge: vendas de 2026 somam perto de R$ 40 milhões","https://ge.globo.com/futebol/times/sao-paulo/noticia/2026/11/07/sem-propostas-sao-paulo-ainda-precisa-arrecadar-r-140-milhoes-com-vendas.ghtml"],
+    ["Instagram: as 18 saídas do elenco até março de 2026","https://www.instagram.com/p/DVl0ERVDflX/"]
   ]
 };
 
@@ -180,7 +184,7 @@ const PL = [
   {t:"Margem do núcleo", d:"Mostra se a atividade se sustenta sozinha. É por ela que o líder responde.", v:30, k:"tot"},
   {t:"Acertos entre núcleos", d:"O futebol paga ao Morumbi pelo uso em dia de jogo; Cotia recebe pelo atleta que sobe; a loja paga pelo uso da marca.", v:6, k:"pos"},
   {t:"Parte do CSC", d:"A fatia dos serviços compartilhados que o núcleo usa, por um critério claro.", v:-14, k:"neg"},
-  {t:"Resultado do núcleo", d:"O número que vai para o Presidente e o CEO e permite comparar os núcleos entre si.", v:22, k:"tot"}
+  {t:"Resultado do núcleo", d:"O número que vai para o Presidente e a Diretoria e permite comparar os núcleos entre si.", v:22, k:"tot"}
 ];
 const REGRAS_GRUPO = [
   "**Independentes na gestão, e não no CNPJ.** Cada núcleo funciona como se fosse uma empresa, com líder, orçamento e P&L. Não é preciso criar empresas novas para começar.",
@@ -199,7 +203,7 @@ const CUSTOS = {
     {n:"Compras e renegociação", o:"Curva ABC dos fornecedores: os poucos que concentram a maior parte do gasto são renegociados primeiro. Cotação mínima, verificação do fornecedor pelas regras do PIT e alçadas de aprovação para o restante.", m:"Economia anualizada assinada", q:"Dias 31 a 180", i:31, f:180},
     {n:"Operação do estádio e facilities", o:"Custo apurado de cada jogo e de cada evento. Limpeza, segurança e manutenção do estádio, dos CTs e do clube social negociadas em conjunto. Eficiência no consumo de energia e água.", m:"Custo por jogo e margem por evento", q:"Dias 31 a 180", i:31, f:180},
     {n:"Processos e automação", o:"Eliminar retrabalho e tarefas manuais no financeiro, no atendimento e no administrativo, inclusive com IA aplicada à gestão.", m:"Horas de trabalho manual eliminadas", q:"Dias 60 a 180", i:60, f:180},
-    {n:"Acompanhamento e prestação de contas", o:"Painel mensal de despesas por núcleo para o Presidente e o CEO, e os dados prontos para os relatórios trimestrais. O corte só existe se aparecer no realizado.", m:"Corte realizado contra a meta aprovada", q:"Todo mês", i:30, f:180}
+    {n:"Acompanhamento e prestação de contas", o:"Painel mensal de despesas por núcleo para o Presidente e a Diretoria, e os dados prontos para os relatórios trimestrais. O corte só existe se aparecer no realizado.", m:"Corte realizado contra a meta aprovada", q:"Todo mês", i:30, f:180}
   ],
   regras:[
     "**Proteger o que gera receita.** Cortar no estádio ou no sócio-torcedor pode custar mais do que economiza.",
@@ -235,7 +239,7 @@ const PLANO = {
   premissa:"O dia 0 é o início da nova gestão, em janeiro de 2027. As fases acompanham o programa da chapa, que prevê auditorias nos primeiros 100 dias. Se a transição já tiver adiantado parte do trabalho, as etapas seguintes começam antes. As metas são hipóteses, a validar com os dados internos.",
   missao:"Dar à nova gestão uma operação que funcione no dia a dia, gaste menos e preste contas: transformar os compromissos do programa em processos, números e rotinas, integrando as áreas do clube.",
   resp:[
-    {t:"Escritório de transformação", d:"Transformar em projeto, com dono, prazo e indicador, os compromissos do programa que dependem de operações, e acompanhar todos em uma reunião semanal com o CEO."},
+    {t:"Escritório de transformação", d:"Transformar em projeto, com dono, prazo e indicador, os compromissos do programa que dependem de operações, e acompanhar todos em uma reunião semanal com o Presidente e os diretores."},
     {t:"Gestão por núcleos", d:"Com a área financeira, organizar o clube como um grupo: cada núcleo com líder, orçamento e P&L próprios, e um Centro de Serviços Compartilhados que atende a todos."},
     {t:"Contratos e suprimentos", d:"Montar o banco de dados de contratos que sustenta a auditoria, e implantar a política de compras, cotação e alçadas, de acordo com o PIT."},
     {t:"Estádio, eventos e facilities", d:"Calendário integrado entre futebol e shows, custo e margem por evento, e contratos de limpeza, segurança e manutenção do estádio, dos CTs e do clube social."},
@@ -245,7 +249,7 @@ const PLANO = {
     {t:"Processos, tecnologia e dados", d:"Mapear e redesenhar os processos críticos, integrar sistemas e entregar um painel único de indicadores para a gestão."},
     {t:"Governança e prestação de contas", d:"Trabalhar com a Diretoria de ESG, Riscos e Compliance e preparar os dados de operações para os relatórios mensais e trimestrais, em linguagem clara."}
   ],
-  fora:"As decisões técnicas do futebol (elenco, comissão técnica, contratações) ficam com o executivo de futebol, e a renegociação da dívida, com a área financeira. A escolha dos demais executivos é do Presidente e do CEO. Operações apoia essas frentes com processos, dados e execução, e se reporta ao CEO; até a chegada dele, ao Presidente.",
+  fora:"As decisões técnicas do futebol (elenco, comissão técnica, contratações) ficam com o Diretor Esportivo, e a renegociação da dívida, com a área financeira. A escolha dos demais diretores é do Presidente, conforme o Estatuto. Operações apoia essas frentes com processos, dados e execução, e responde ao Presidente, como as demais diretorias.",
   marcos:[
     {d:0, t:"Ticketmaster assume a bilheteria", s:"1º de janeiro"},
     {d:30, t:"Diagnóstico entregue", s:"dia 30"},
@@ -267,7 +271,7 @@ const PLANO = {
       nota:"Neste primeiro ciclo entram a Diretoria, os quatro núcleos de prioridade 1 e o CSC, tratado aqui como um núcleo de apoio: ele não tem receita própria e responde por custo, prazo e qualidade do atendimento. O Futebol Feminino, as Lojas SAO e o Clube Social começam nas fases seguintes, mas os contratos e as despesas deles já fazem parte do levantamento geral.",
       nucs:[
         {n:"Diretoria", s:"Gestão do grupo, metas e prestação de contas",
-          P:["Conversar com o Presidente, o Vice, o CEO, cada líder de área e quem já passou por elas","Registrar o que já funciona e deve ser mantido","Combinar com a auditoria e o Compliance o método e o acesso aos contratos","Definir com o CEO os indicadores do grupo e a reunião semanal","Verificar se já existe um plano de gestão de crise e mapear os principais riscos"],
+          P:["Conversar com o Presidente, o Vice, cada diretor e quem já passou por elas","Registrar o que já funciona e deve ser mantido","Combinar com a auditoria e o Compliance o método e o acesso aos contratos","Definir com o Presidente os indicadores do grupo e a reunião semanal","Verificar se já existe um plano de gestão de crise e mapear os principais riscos"],
           D:["Montar o banco de dados, começando pelos 50 maiores contratos","Levantar a despesa de 2026 por área e por fornecedor"],
           C:["Conferir os números com finanças e auditoria"],
           A:["Entregar o diagnóstico, com as decisões que ele pede","Escolher cinco ganhos rápidos para a fase seguinte"],
@@ -277,7 +281,7 @@ const PLANO = {
           C:["Validar o mapa dos processos com quem executa"],
           kr:[{i:"Áreas com equipe, sistemas e custo levantados", b:"A apurar", m:"100%"},{i:"Processos críticos mapeados e validados", b:"A apurar", m:"2"}]},
         {n:"Futebol Profissional Masculino", s:"Entender o que o futebol precisa da operação",
-          P:["Conversar com o executivo de futebol, a comissão técnica e as equipes de apoio","Acompanhar a rotina do CT da Barra Funda em dia de treino, em véspera de jogo e em viagem","Levantar o calendário do semestre e os custos de viagem, hospedagem e alimentação","Verificar os contratos de serviço e as manutenções programadas do CT","Entender o que falta para um P&L próprio, com e sem a venda de atletas","Escolher e mapear dois processos críticos, como viagens e compras do CT"],
+          P:["Conversar com o Diretor Esportivo, a comissão técnica e as equipes de apoio","Acompanhar a rotina do CT da Barra Funda em dia de treino, em véspera de jogo e em viagem","Levantar o calendário do semestre e os custos de viagem, hospedagem e alimentação","Verificar os contratos de serviço e as manutenções programadas do CT","Entender o que falta para um P&L próprio, com e sem a venda de atletas","Escolher e mapear dois processos críticos, como viagens e compras do CT"],
           C:["Validar o mapa dos processos com quem executa"],
           kr:[{i:"Processos críticos mapeados e validados", b:"A apurar", m:"2"},{i:"Avaliação do P&L próprio: o que falta, quem faz e em quanto tempo", b:"Não há", m:"Até o dia 30"}]},
         {n:"Cotia", s:"Conhecer o caminho do atleta, da captação ao profissional",
@@ -301,7 +305,7 @@ const PLANO = {
       nucs:[
         {n:"Diretoria", s:"Gestão do grupo, metas e prestação de contas",
           P:["Ordenar as frentes por economia e dificuldade","Propor, com finanças e auditoria, a meta de corte e o orçamento de cada núcleo","Desenhar as regras do P&L e dos acertos entre núcleos"],
-          D:["Completar o banco de dados de contratos","Renegociar com os 20 maiores fornecedores de serviços","Colocar em uso a primeira versão do painel de indicadores","Formar o grupo de gestão de crise, com papéis definidos, e fazer uma simulação"],
+          D:["Completar o banco de dados de contratos","Renegociar com os 20 maiores fornecedores de serviços","Colocar em uso a primeira versão do painel de indicadores","Formar o Comitê de Gestão de Crise, com papéis definidos e reuniões mensais, e fazer uma simulação"],
           C:["Comparar a economia assinada com a fatura paga","Conferir o P&L com a contabilidade"],
           A:["Levar ao Presidente o que a auditoria recomenda mudar"],
           kr:[{i:"Economia anualizada, já assinada em contrato", b:"Zero", m:"Um terço da meta de corte aprovada", x:1},{i:"Plano de gestão de crise", b:"A apurar", m:"Aprovado e simulado"}]},
@@ -312,7 +316,7 @@ const PLANO = {
           A:["Ajustar a política de compras antes de levá-la às outras áreas"],
           kr:[{i:"Áreas com a nova política de compras em teste", b:"Zero", m:"2"},{i:"Pedidos atendidos no prazo, nas áreas em teste", b:"A apurar", m:"80%"}]},
         {n:"Futebol Profissional Masculino", s:"Dar apoio melhor ao time, com custo conhecido",
-          P:["Combinar com o executivo de futebol a agenda de viagens e serviços até o meio do ano"],
+          P:["Combinar com o Diretor Esportivo a agenda de viagens e serviços até o meio do ano"],
           D:["Testar o novo processo de viagens e de compras do CT","Negociar hospedagem, transporte e alimentação por período, e não jogo a jogo","Fechar o P&L gerencial, com e sem a venda de atletas"],
           C:["Comparar o custo de cada viagem com o de 2026","Ouvir a comissão técnica sobre a qualidade do apoio"],
           kr:[{i:"P&L gerencial do 1º trimestre", b:"Não há", m:"Fechado"},{i:"Viagens com custo apurado", b:"A apurar", m:"100%"}]},
@@ -359,7 +363,7 @@ const PLANO = {
           kr:[{i:"Compras feitas com cotação registrada, em valor", b:"A apurar", m:"90%", x:1},{i:"Pedidos atendidos no prazo, em todas as áreas do CSC", b:"Resultado do teste", m:"90%"}]},
         {n:"Futebol Profissional Masculino", s:"Transformar o que funcionou em rotina",
           P:["Preparar a agenda de viagens e serviços do segundo semestre"],
-          C:["Comparar o custo de viagens e serviços com o da fase anterior","Avaliar com o executivo de futebol se o apoio ao time melhorou"],
+          C:["Comparar o custo de viagens e serviços com o da fase anterior","Avaliar com o Diretor Esportivo se o apoio ao time melhorou"],
           A:["Padronizar os processos de viagens e de compras do CT","Corrigir o que atrapalhou a rotina do time"],
           kr:[{i:"Viagens feitas pelo novo processo", b:"Zero", m:"100%"},{i:"Avaliação da comissão técnica sobre o apoio", b:"A apurar", m:"Melhor do que na fase anterior"}]},
         {n:"Cotia", s:"Abrir a casa com cuidado e medir o efeito",
@@ -401,7 +405,7 @@ const PLANO = {
     {t:"Experiências em escala", d:"Ampliar o que o piloto de Cotia e os dias sem jogo no Morumbi provarem que funciona."},
     {t:"Dados para o estudo do modelo de clube", d:"O programa prevê um estudo independente no primeiro ano. Núcleos com resultado conhecido dão a ele uma base melhor."}
   ],
-  perguntas:["Como será a estrutura executiva e quando cada uma das posições vagas deve ser ocupada?","Como e por quem será conduzida a auditoria dos contratos e de P&L?","Qual base de custos a gestão vai considerar para medir o corte de despesas?","Qual é o status da migração do sócio-torcedor para a nova plataforma?","Quais compromissos do programa são prioridade nos primeiros 100 dias?","Como operações se relaciona com as diretorias estatutárias e com os Conselhos?","Qual será o nível de autonomia de decisões do executivo de operações?"]
+  perguntas:["Como será a estrutura executiva e quando cada uma das posições vagas deve ser ocupada?","Como e por quem será conduzida a auditoria dos contratos e de P&L?","Qual base de custos a gestão vai considerar para medir o corte de despesas?","Qual é o status da migração do sócio-torcedor para a nova plataforma?","Quais compromissos do programa são prioridade nos primeiros 100 dias?","Como operações se relaciona com as diretorias estatutárias e com os Conselhos?","Qual será o nível de autonomia de decisões do Diretor de Operações?"]
 };
 
 /* ---------- Por que eu ---------- */
@@ -441,26 +445,27 @@ const FAQ = [
   ["Como o plano respeita o PIT?","O Programa de Integridade Tricolor é ponto de partida, e não uma etapa posterior. Na prática: fornecedores verificados antes da contratação, conflitos de interesse declarados, alçadas de aprovação registradas e compras conferidas por amostragem com o Compliance. A proposta é trabalhar ao lado da Diretoria de ESG, Riscos e Compliance, hoje conduzida por Roberto Armelin."],
   ["E o trabalho que já foi feito no clube?","Ele é o ponto de partida. Muita gente dedicou anos ao São Paulo, e o plano começa por ouvir essas pessoas e registrar o que já funciona e deve ser mantido. O Programa de Integridade Tricolor, as lojas SAO, o contrato com a Live Nation e o acordo com a Ticketmaster são exemplos de bases já montadas. A proposta é dar continuidade e método, e mudar só o que os dados mostrarem que pode melhorar."],
   ["E a SAF?","O plano não toma posição sobre a SAF. O programa da chapa prevê um estudo independente no primeiro ano, comparando os modelos, e o debate nos órgãos do clube. O que operações faz é deixar a casa pronta para qualquer decisão: contratos organizados, resultado de cada núcleo conhecido, governança clara e dados confiáveis."],
-  ["Vai mudar toda a estrutura do clube?","Não. A proposta é criar organização dentro do que já existe, aos poucos: começar com as pessoas e as diretorias atuais, melhorar a rotina antes de mexer no organograma, testar em poucas áreas e só ampliar o que funcionar. O executivo de operações trabalharia ao lado do executivo de futebol, os dois respondendo ao CEO, com respeito ao Estatuto e aos Conselhos."],
-  ["Como é a primeira semana?","Ouvir antes de mudar: conhecer o Presidente, o CEO e cada líder de área, entender como cada um trabalha, combinar com a auditoria e o Compliance o acesso aos contratos e acompanhar a estreia da Ticketmaster na bilheteria. Ao final dos primeiros 30 dias, a gestão recebe um diagnóstico escrito e uma lista de ganhos rápidos."]
+  ["Vai mudar toda a estrutura do clube?","Não. A proposta é criar organização dentro do que já existe, aos poucos: começar com as pessoas e as diretorias atuais, melhorar a rotina antes de mexer no organograma, testar em poucas áreas e só ampliar o que funcionar. O Diretor de Operações trabalharia ao lado do Diretor Esportivo, os dois respondendo ao Presidente, com respeito ao Estatuto e aos Conselhos."],
+  ["Como é a primeira semana?","Ouvir antes de mudar: conhecer o Presidente e cada diretor, entender como cada um trabalha, combinar com a auditoria e o Compliance o acesso aos contratos e acompanhar a estreia da Ticketmaster na bilheteria. Ao final dos primeiros 30 dias, a gestão recebe um diagnóstico escrito e uma lista de ganhos rápidos."]
 ];
 
 /* ---------- Estrutura de gestão, crise, formação e transparência ---------- */
 const DIRETORIA_URL = "https://www.saopaulofc.net/institucional/diretoria/";
 const ESTRUTURA = {
-  intro:"O programa da chapa prevê um CEO e profissionais de mercado. Dentro dessa ideia, a proposta é ter um executivo de futebol e um executivo de operações lado a lado, os dois respondendo ao CEO, que responde ao Presidente. As diretorias que já existem continuam, e todos formam a mesma Diretoria.",
+  intro:"No São Paulo, as diretorias respondem diretamente à Presidência, e os Conselhos orientam, aprovam e fiscalizam. A proposta mantém esse desenho e ocupa duas cadeiras que hoje estão vagas: a de Diretor Esportivo e a de Diretor de Operações, lado a lado. As diretorias que já existem continuam como estão, e todos formam a mesma Diretoria.",
   conselhos:["Conselho Deliberativo","Conselho de Administração","Conselho Consultivo","Conselho Fiscal"],
   futebol:"Elenco, comissão técnica, contratações e o resultado em campo.",
   operacoes:"Processos, contratos, projetos e indicadores, para que o futebol e as outras áreas trabalhem melhor.",
+  esporte:{n:"Esportiva", f:"Elenco, comissão técnica, contratações e desempenho em campo.", o:"Viagens, centros de treinamento, contratos e custos do departamento organizados, sem interferir nas decisões técnicas."},
   dirs:[
-    {n:"Finanças", f:"Caixa, dívida, orçamento e contabilidade.", o:"Dados de custo por área e por contrato, e acompanhamento das metas de cada núcleo."},
-    {n:"Jurídico", f:"Contratos, contencioso e segurança jurídica.", o:"Banco de dados de contratos, com dono, vencimento e alerta, para que nada chegue em cima da hora."},
-    {n:"ESG, Riscos e Compliance", f:"Integridade, riscos e cumprimento do PIT, com independência.", o:"Processos de compras que já nascem dentro das regras, e informação aberta para conferência."},
-    {n:"Infraestrutura", f:"Estádio, centros de treinamento, obras e manutenção.", o:"Calendário único, custo por jogo e por evento, e negociação conjunta de serviços."},
-    {n:"Comunicação", f:"Imprensa, canais oficiais e posicionamento do clube.", o:"Informação confirmada e a tempo, sobretudo em momentos de crise."},
-    {n:"Marketing", f:"Marca, patrocínios, sócio-torcedor e campanhas.", o:"Execução das entregas aos patrocinadores e dados sobre a jornada do torcedor."}
+    {n:"Finanças", p:"Sergio Augusto Fonseca Pimenta", f:"Caixa, dívida, orçamento e contabilidade.", o:"Dados de custo por área e por contrato, e acompanhamento das metas de cada núcleo."},
+    {n:"Jurídico", p:"Érica Duarte", f:"Contratos, contencioso e segurança jurídica.", o:"Banco de dados de contratos, com dono, vencimento e alerta, para que nada chegue em cima da hora."},
+    {n:"ESG, Riscos e Compliance", p:"Roberto Soares Armelin", f:"Integridade, riscos e cumprimento do PIT, com independência.", o:"Processos de compras que já nascem dentro das regras, e informação aberta para conferência."},
+    {n:"Infraestrutura", p:"Eduardo Rebouças Monteiro", f:"Estádio, centros de treinamento, obras e manutenção.", o:"Calendário único, custo por jogo e por evento, e negociação conjunta de serviços."},
+    {n:"Comunicação", p:"Felipe Espindola", f:"Imprensa, canais oficiais e posicionamento do clube.", o:"Informação confirmada e a tempo, sobretudo em momentos de crise."},
+    {n:"Marketing", p:"André Marques Nunes Gonçalves", f:"Marca, patrocínios, sócio-torcedor e campanhas.", o:"Execução das entregas aos patrocinadores e dados sobre a jornada do torcedor."}
   ],
-  nota:"As seis diretorias são as que aparecem no site oficial, consultado em 4 de dezembro de 2026. A divisão de responsabilidades é a minha leitura de fora, a confirmar com cada diretor. O desenho final e as nomeações cabem ao Presidente e às instâncias previstas no Estatuto.",
+  nota:"As seis diretorias e os nomes dos diretores são os que aparecem no site oficial, consultado em 5 de dezembro de 2026. A divisão de responsabilidades é a minha leitura de fora, a confirmar com cada diretor. O desenho final e as nomeações cabem ao Presidente e às instâncias previstas no Estatuto.",
   regras:[
     "**Começar com quem já está lá.** Antes de criar cargo ou área, entender quem faz o quê e dar a essas pessoas processo, dado e prioridade.",
     "**Mudar a rotina antes do organograma.** O P&L de cada núcleo pode começar como um controle gerencial, com as equipes atuais. A estrutura só muda se a prática mostrar que precisa.",
@@ -469,25 +474,25 @@ const ESTRUTURA = {
   ]
 };
 const CRISE = {
-  intro:"Todo clube grande passa por crises, e o maior prejuízo costuma vir do improviso: versões diferentes, áreas paradas e profissionais sem saber o que dizer. A proposta é ter um grupo pequeno, com papéis definidos antes do problema, para que o restante do clube continue trabalhando. Se essa estrutura já existir, o trabalho é reforçá-la.",
+  intro:"Todo clube grande passa por crises, e o maior prejuízo costuma vir do improviso: versões diferentes, áreas paradas e profissionais sem saber o que dizer. A proposta é ter um Comitê de Gestão de Crise pequeno, com papéis definidos antes do problema, para que o restante do clube continue trabalhando. O comitê se reúne todo mês, e não só quando a crise chega, para olhar os temas sensíveis antes que se tornem críticos: atuar de forma preventiva, e não apenas reativa. Se essa estrutura já existir, o trabalho é reforçá-la.",
   papeis:[
-    {n:"CEO", d:"Coordena o grupo, decide e mantém o Presidente informado."},
+    {n:"Presidente", d:"Preside o comitê, toma as decisões finais e fala pelo clube nos casos mais graves."},
     {n:"Comunicação", d:"Fala pelo clube, com uma versão só, e atende a imprensa."},
     {n:"Jurídico", d:"Avalia riscos e orienta o que pode ser dito e feito."},
     {n:"ESG, Riscos e Compliance", d:"Conduz a apuração, com independência."},
-    {n:"Operações", d:"Reúne os fatos e mantém jogos, contratos e serviços funcionando."},
-    {n:"Área envolvida", d:"Entra conforme o caso e traz quem conhece o assunto."}
+    {n:"Operações", d:"Organiza a pauta e as reuniões, reúne os fatos e mantém jogos, contratos e serviços funcionando."},
+    {n:"Área envolvida", d:"Entra conforme o caso, inclusive a área esportiva, e traz quem conhece o assunto."}
   ],
   etapas:[
-    {t:"Prevenir", q:"Antes", d:"Mapa dos principais riscos, contatos atualizados, porta-voz definido e ao menos uma simulação por ano."},
-    {t:"Reunir os fatos", q:"Primeira hora", d:"Acionar o grupo, separar o que é fato do que é boato e preservar documentos."},
+    {t:"Prevenir", q:"Antes", d:"Reunião mensal do comitê sobre os temas sensíveis, mapa dos principais riscos, contatos atualizados, porta-voz definido e ao menos uma simulação por ano."},
+    {t:"Reunir os fatos", q:"Primeira hora", d:"Acionar o comitê, separar o que é fato do que é boato e preservar documentos."},
     {t:"Responder", q:"No mesmo dia", d:"Posição oficial curta e verdadeira, inclusive sobre o que ainda não se sabe. Funcionários são avisados antes ou junto com a imprensa."},
-    {t:"Proteger a rotina", q:"Enquanto durar", d:"Só o grupo cuida da crise. Futebol, estádio, lojas e atendimento seguem com a agenda normal e uma orientação clara."},
+    {t:"Proteger a rotina", q:"Enquanto durar", d:"Só o comitê cuida da crise. Futebol, estádio, lojas e atendimento seguem com a agenda normal e uma orientação clara."},
     {t:"Aprender", q:"Depois", d:"Registrar o que aconteceu, corrigir o processo que falhou e prestar contas do que mudou."}
   ]
 };
 const FORMACAO = {
-  intro:"Boa parte da gestão de um clube é a mesma de qualquer empresa: pessoas, contratos, caixa, processos e atendimento. O que é próprio do futebol fica com o executivo de futebol, mas quero entender cada vez melhor o ambiente em que ele trabalha. Por isso, assumo o compromisso de estudar com frequência na CBF Academy, sem tirar o foco da operação.",
+  intro:"Boa parte da gestão de um clube é a mesma de qualquer empresa: pessoas, contratos, caixa, processos e atendimento. O que é próprio do futebol fica com o Diretor Esportivo, mas quero entender cada vez melhor o ambiente em que ele trabalha. Por isso, assumo o compromisso de estudar com frequência na CBF Academy, sem tirar o foco da operação.",
   trilha:[
     {q:"Primeiro passo", n:"Gestão de Futebol", c:"160 horas, on-line", d:"A visão geral: governança, finanças, comunicação, direito desportivo, estádios e departamento de futebol.", u:"https://cbfacademy.com.br/escola-gestao-e-negocios/gestao-de-futebol/"},
     {q:"Em seguida", n:"Governança e Compliance no Futebol", c:"60 horas, on-line", d:"Riscos, integridade, proteção de dados e reputação, em linha com o Programa de Integridade Tricolor.", u:"https://cbfacademy.com.br/escola-gestao-e-negocios/governanca-conformidade-futebol/"},
@@ -503,7 +508,7 @@ const FORMACAO = {
     {m:"Marketing e gestão comercial", p:"Naming rights, sócio-torcedor, lojas e patrocínio", h:"receitas", a:"Ativações de patrocínio no futebol"},
     {m:"Direito desportivo", p:"Contratos organizados, com apoio do Jurídico", h:"custos", a:"Contratos de atletas, direito de imagem e de arena"},
     {m:"Competições, eventos e estádios", p:"Morumbi: calendário, visitas técnicas e margem por evento", h:"plano", a:"Segurança e controle de público em dia de jogo"},
-    {m:"Departamento de futebol", p:"Apoio em viagens, CTs e contratos, sem decisão técnica", h:"operacao", a:"A rotina do executivo de futebol, da base e da análise de desempenho"}
+    {m:"Departamento de futebol", p:"Apoio em viagens, CTs e contratos, sem decisão técnica", h:"operacao", a:"A rotina do Diretor Esportivo, da base e da análise de desempenho"}
   ]
 };
 const CANAL = {
@@ -528,6 +533,6 @@ const CANAL = {
     "**Nada que atrapalhe o time.** Contratações, vestiário, lesões, negociações em andamento e dados pessoais ficam de fora.",
     "**Cada coisa no seu lugar.** O canal aproxima e convida. Números, metas e atrasos ficam na prestação de contas oficial, que segue completa."
   ],
-  piloto:"Começar pequeno: oito semanas de teste, depois dos primeiros 30 dias e com a aprovação do Presidente, do CEO e da Comunicação. Ao final, a decisão de continuar, ajustar ou encerrar sai dos números.",
+  piloto:"Começar pequeno: oito semanas de teste, depois dos primeiros 30 dias e com a aprovação do Presidente e da Comunicação. Ao final, a decisão de continuar, ajustar ou encerrar sai dos números.",
   medir:["Seguidores e alcance, semana a semana","Engajamento: curtidas, comentários, compartilhamentos e salvamentos","Visualizações e quanto do vídeo as pessoas assistem","Cliques nos links de ingresso e da loja","Ingressos e produtos vendidos pelo link ou pelo cupom do canal","Novos sócios-torcedores que chegaram pelo canal"]
 };

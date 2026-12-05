@@ -118,16 +118,17 @@ const VIEWS = {
         <input id="q" autocomplete="off" placeholder="Escreva a sua pergunta. Ex.: como seria o primeiro mês?">
         <button class="btn" id="askBtn" type="submit">Enviar pergunta</button>
       </form>
-      <div class="answer" id="ans" aria-live="polite"><span class="who">Telê</span>Escreva a sua pergunta ou escolha uma acima.</div>
-      <p class="ben-status">Você pode chamar o Telê sempre que quiser, pelo botão com o nome dele no canto superior direito.</p>
+      <div class="answer vazio" id="ans" aria-live="polite"><p class="ben-status">Escreva a sua pergunta ou escolha uma das sugestões acima. Você também pode chamar o Telê sempre que quiser, pelo botão com o nome dele no canto superior direito.</p></div>
     </div>
     <div class="cards">
       <a class="card" href="#diagnostico"><span class="k">Diagnóstico</span><h3>Onde o clube está</h3><p>Os números públicos de 2025 e 2026: receitas, dívida, público e o que exige atenção.</p></a>
-      <a class="card" href="#jornada"><span class="k">Jornada do torcedor</span><h3>Do vínculo ao dia de jogo</h3><p>O que o torcedor vive, quem entrega cada etapa e onde a operação pode melhorar.</p></a>
-      <a class="card" href="#operacao"><span class="k">Operação</span><h3>O clube como um grupo</h3><p>Sete núcleos com orçamento e P&amp;L próprios e um Centro de Serviços Compartilhados.</p></a>
+      <a class="card" href="#operacao"><span class="k">Operação</span><h3>O clube como um grupo</h3><p>A estrutura de gestão, os núcleos com P&amp;L próprio e o Comitê de Gestão de Crise.</p></a>
       <a class="card" href="#custos"><span class="k">Custos e eficiência</span><h3>Gastar menos e melhor</h3><p>As alavancas de corte, na ordem certa, e as regras para não cortar o que gera receita.</p></a>
       <a class="card" href="#receitas"><span class="k">Receitas recorrentes</span><h3>Menos dependência da venda de atletas</h3><p>Naming rights, sócio-torcedor, experiências, lojas e dados.</p></a>
       <a class="card" href="#plano"><span class="k">Plano de 180 dias</span><h3>O que fazer e entregar</h3><p>Linha do tempo, ciclos de melhoria, metas com indicador e perguntas para a gestão.</p></a>
+      <a class="card" href="#jornada"><span class="k">Jornada do torcedor</span><h3>Do vínculo ao dia de jogo</h3><p>O que o torcedor vive, quem entrega cada etapa e onde a operação pode melhorar.</p></a>
+      <a class="card" href="#transparencia"><span class="k">Transparência</span><h3>Mostrar o trabalho</h3><p>A prestação de contas oficial e um canal que aproxima o torcedor dos bastidores.</p></a>
+      <a class="card" href="#porque"><span class="k">Por que eu</span><h3>Quem propõe o plano</h3><p>A trajetória, a formação e o motivo de querer trabalhar pelo São Paulo.</p></a>
     </div>
     ${ctaBlock("Quer conversar sobre o plano?")}`,
 
@@ -154,7 +155,7 @@ const VIEWS = {
     <p class="lead">Este é um <strong>desenho ilustrativo</strong>. A jornada de verdade precisa ser construída com os times de marketing e comercial, principalmente, e com os outros que se fizerem necessários. A intenção aqui é mostrar o que é possível: prever quem está perto de cancelar, criar ações diferentes para trazer o torcedor para mais perto e faturar mais com produtos e experiências.</p></div>
     ${legend}<div class="scroll">${blueprint(JORNADA)}</div>
     <div class="track site"><h3>O site oficial, porta de entrada do torcedor</h3><p>${esc(SITE.intro)}</p>
-    <div class="tbl-wrap inv"><table class="ptab"><thead><tr><th>O que se vê hoje</th><th>O que fazer</th><th>Quando</th></tr></thead><tbody>${SITE.itens.map(x => `<tr><td>${esc(x.a)}</td><td class="e2">${esc(x.b)}</td><td class="p">${esc(x.q)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="tbl-wrap verm"><table class="ptab"><thead><tr><th>O que se vê hoje</th><th>O que fazer</th><th>Quando</th></tr></thead><tbody>${SITE.itens.map(x => `<tr><td>${esc(x.a)}</td><td class="e2">${esc(x.b)}</td><td class="p">${esc(x.q)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">${esc(SITE.ref)}</p></div>`,
 
   "operacao": () => `<div class="prose"><span class="eyebrow">Operação</span><h2>O São Paulo como um grupo de negócios</h2>
@@ -162,10 +163,11 @@ const VIEWS = {
     <p>O programa da chapa já prevê isso para o clube social, com contas próprias e serviços compartilhados rateados por critérios claros. A ideia aqui é estender a mesma lógica aos outros núcleos, <strong>aos poucos e dentro da estrutura que já existe</strong>. O desenho dos núcleos mostra o destino, e não o primeiro passo.</p></div>
     <div class="track"><h3>A estrutura de gestão</h3><p>${esc(ESTRUTURA.intro)}</p>
     <div class="org"><div class="o-cons"><h4>Conselhos</h4><ul>${ESTRUTURA.conselhos.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p>Orientam, aprovam e fiscalizam, conforme o Estatuto.</p></div>
-      <div class="o-main"><div class="o-box"><b>Presidente</b><span>Direção e representação do clube</span></div><div class="o-box"><b>CEO</b><span>Gestão do dia a dia e integração das áreas</span></div>
-      <div class="o-dir"><h4>Diretoria</h4><div class="o-exec"><div class="o-box"><b>Executivo de Futebol</b><span>${esc(ESTRUTURA.futebol)}</span></div><div class="o-box eu cobre"><em>A cadeira que proponho ocupar</em><b>Executivo de Operações</b><span>${esc(ESTRUTURA.operacoes)}</span></div></div>
-      <p class="o-cap">Diretorias que já existem</p><div class="o-dirs">${ESTRUTURA.dirs.map(x => `<span>${esc(x.n)}</span>`).join("")}</div></div></div></div></div>
-    <div class="track"><h3>Como operações trabalha com as diretorias que já existem</h3><div class="tbl-wrap"><table class="ptab"><thead><tr><th>Diretoria</th><th>Continua cuidando de</th><th>Como operações apoia</th></tr></thead><tbody>${ESTRUTURA.dirs.map(x => `<tr><td class="e">${esc(x.n)}</td><td>${esc(x.f)}</td><td>${esc(x.o)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="o-main"><div class="o-box"><b>Presidente</b><span>Direção e representação do clube, com as diretorias respondendo diretamente a ele</span></div>
+      <div class="o-dir"><h4>Diretoria</h4><div class="o-exec"><div class="o-box"><em class="vaga">Cadeira vaga hoje</em><b>Diretor Esportivo</b><span>${esc(ESTRUTURA.futebol)}</span></div><div class="o-box eu cobre"><em>A cadeira que proponho ocupar</em><b>Diretor de Operações</b><span>${esc(ESTRUTURA.operacoes)}</span></div></div>
+      <p class="o-cap">Diretorias que já existem</p><div class="o-dirs">${ESTRUTURA.dirs.map(x => `<span><b>${esc(x.n)}</b><small>${esc(x.p)}</small></span>`).join("")}</div></div></div></div>
+    <p class="o-fonte">Nomes dos diretores conforme o <a href="${DIRETORIA_URL}" target="_blank" rel="noopener">site oficial do São Paulo</a>, consultado em 5 de dezembro de 2026.</p></div>
+    <div class="track"><h3>Como operações trabalha com as outras diretorias</h3><div class="tbl-wrap"><table class="ptab"><thead><tr><th>Diretoria</th><th>Continua cuidando de</th><th>Como operações apoia</th></tr></thead><tbody>${[ESTRUTURA.esporte, ...ESTRUTURA.dirs].map(x => `<tr><td class="e">${esc(x.n)}</td><td>${esc(x.f)}</td><td>${esc(x.o)}</td></tr>`).join("")}</tbody></table></div>
     <p class="note">${esc(ESTRUTURA.nota)} <a href="${DIRETORIA_URL}" target="_blank" rel="noopener">Ver a diretoria no site do clube</a></p></div>
     ${regras("Organizar por dentro, aos poucos", ESTRUTURA.regras)}
     <div class="track"><h3>Os núcleos e o Centro de Serviços Compartilhados</h3>
@@ -179,9 +181,9 @@ const VIEWS = {
     <div class="plbox"><div><b class="cap">Exemplo com números fictícios</b>${cascata()}</div><dl>${PL.map(x => `<div class="${x.k}"><dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div></div>
     ${regras("Quatro regras para o modelo funcionar", REGRAS_GRUPO)}
     <p class="note">Esta divisão é uma proposta inicial, feita sem acesso aos dados internos. No cenário real, ela pode ser diferente e incluir outras áreas estratégicas do clube. O clube também pode já ter parte dessa separação na contabilidade, que seria o ponto de partida, ou já ter tudo isso bem definido, sem precisar de nenhuma modificação.</p>
-    <div class="track"><h3>Gestão de crise</h3><p>${esc(CRISE.intro)}</p>
+    <div class="track"><h3>Comitê de Gestão de Crise</h3><p>${esc(CRISE.intro)}</p>
     <div class="tbl-wrap crise"><ol>${CRISE.etapas.map(x => `<li><small>${esc(x.q)}</small><b>${esc(x.t)}</b><p>${esc(x.d)}</p></li>`).join("")}</ol></div>
-    <div class="cinza"><h3>Quem participa do grupo</h3><dl class="papeis">${CRISE.papeis.map(x => `<div><dt>${esc(x.n)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div></div>
+    <div class="cinza"><h3>Quem participa do comitê</h3><dl class="papeis">${CRISE.papeis.map(x => `<div><dt>${esc(x.n)}</dt><dd>${esc(x.d)}</dd></div>`).join("")}</dl></div></div>
 `,
 
   "custos": () => `
@@ -224,7 +226,7 @@ const VIEWS = {
     <div class="prose"><span class="eyebrow">Transparência</span><h2>Mostrar o trabalho faz parte do trabalho</h2><p class="lead">${esc(CANAL.intro)}</p></div>
     <div class="track"><h3>O que vai para cada lugar</h3><div class="ritmo">${CANAL.ritmo.map(x => `<div><small>${esc(x.q)}</small><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join("")}</div></div>
     <div class="track"><h3>O canal "${esc(CANAL.nome)}"</h3><p>O nome dá ao canal o jeito de uma pessoa: alguém de dentro, com a camisa do clube, mostrando o São Paulo como ele é. O nome é provisório, e o rosto pode ser o de quem assumir a função. A conta seria do clube, criada e administrada com Comunicação e Marketing, no Instagram e no YouTube. As telas abaixo são uma <strong>simulação</strong>, feita com fotos ilustrativas: o canal ainda não existe.</p>
-    <div class="canal">${telaInsta()}${telaYT()}</div><p class="credito">Fotos: Morumbi, arquivo pessoal; túnel, gramado, estúdio e torcida, Unsplash (licença gratuita), sem relação com o São Paulo.</p></div>
+    <div class="canal">${telaInsta()}${telaYT()}</div><p class="credito">Fotos: Morumbi, acervo do autor; túnel, gramado e estúdio, Unsplash (licença gratuita), sem relação com o São Paulo.</p></div>
     <div class="track"><h3>As cinco séries</h3><div class="series">${CANAL.series.map(x => `<article>${cena(x)}<div><h4>${esc(x.n)}</h4><p>${esc(x.d)}</p></div></article>`).join("")}</div></div>
     ${regras("Quatro regras para o canal", CANAL.regras)}
     <div class="duo2"><div class="track"><h3>Começar com um teste</h3><div class="cinza"><p>${esc(CANAL.piloto)}</p></div></div><div class="track"><h3>O que medir</h3><div class="cinza"><ul>${CANAL.medir.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`,
@@ -356,7 +358,7 @@ const INTENTS = [
   {re: /(gestao de crise|comite de crise|\bcrises?\b|escandalo)/, a: () => CRISE.intro + "\n\nAs etapas são: " + CRISE.etapas.map(x => lc1(x.t) + " (" + lc1(x.q) + ")").join(", ") + ". O detalhe está na seção \"Operação\"."},
   {re: /(\bcbf\b|\bcursos?\b|formacao no futebol|experiencia (no|com|em) futebol)/, nd: true, a: () => "Nas palavras do Bruno: \"" + FORMACAO.intro + "\"\n\nA trilha prevista: " + FORMACAO.trilha.map(x => x.n + " (" + lc1(x.q) + ")").join("; ") + ". O detalhe está na seção \"Por que eu\"."},
   {re: /(transparen|prestacao de contas|prestar contas|instagram|youtube|influenc|bruno do sao paulo|\bcanal\b)/, a: () => CANAL.intro + "\n\nO canal \"" + CANAL.nome + "\", com nome provisório, teria cinco séries: " + CANAL.series.map(x => x.n).join("; ") + ". " + plain(CANAL.regras[0]) + " " + plain(CANAL.regras[3]) + " As simulações estão na seção \"Transparência\"."},
-  {re: /(organograma|\bceo\b|executivo de operacoes|hierarquia|estrutura (de gestao|do clube|ideal)|mudar (toda )?a estrutura|quem (o bruno )?responde|diretorias)/, a: () => ESTRUTURA.intro + "\n\nE a mudança é gradual: " + lc1(plain(ESTRUTURA.regras[0])) + " " + plain(ESTRUTURA.regras[1]) + " O desenho está na seção \"Operação\"."},
+  {re: /(organograma|\bceo\b|executivo de operacoes|diretor de operacoes|diretor esportivo|hierarquia|estrutura (de gestao|do clube|ideal)|mudar (toda )?a estrutura|quem (o bruno )?responde|diretorias)/, a: () => ESTRUTURA.intro + "\n\nE a mudança é gradual: " + lc1(plain(ESTRUTURA.regras[0])) + " " + plain(ESTRUTURA.regras[1]) + " O desenho está na seção \"Operação\"."},
   {re: /(associac|\bcdl\b|\bagm\b|gato mineiro|poder publico|experiencia politica)/, nd: true, a: () => "Nas palavras do Bruno: \"" + PORQUE.assocIntro + "\"\n\n" + PORQUE.assoc.map(x => "• " + x.n + ", " + lc1(x.c) + ", " + x.q + ": " + lc1(x.d)).join("\n") + "\n\nO detalhe está na seção \"Por que eu\"."},
   {re: /(ja foi feito|ja foi construido|ja existe|ja funciona|quem (ja )?passou|desprez|trabalho anterior)/, nd: true, a: () => faqA("ja foi feito")},
   {re: /(salari|remunera|pretensao|quanto (ele|o bruno) (ganha|quer|cobra)|beneficios do cargo)/, nd: true, a: () => "Remuneração e condições não fazem parte deste plano. É um assunto para conversar diretamente com o Bruno, pelo botão de WhatsApp no canto inferior da tela."},
@@ -406,8 +408,8 @@ function answer(q) {
 function setupBen() {
   const faq = $("#faq"), ans = $("#ans"), form = $("#askForm");
   faq.innerHTML = FAQ.map(([q], i) => `<button class="chip" type="button" data-i="${i}">${esc(q)}</button>`).join("");
-  faq.onclick = e => { const b = e.target.closest("button[data-i]"); if (!b) return; const [q, a] = FAQ[+b.dataset.i]; ans.innerHTML = `<span class="who">Telê · ${esc(q)}</span>${esc(a)}`; };
-  form.onsubmit = e => { e.preventDefault(); const q = $("#q").value.trim(); if (!q) { $("#q").focus(); return; } ans.innerHTML = `<span class="who">Telê · ${esc(q)}</span>${esc(answer(q))}`; };
+  faq.onclick = e => { const b = e.target.closest("button[data-i]"); if (!b) return; const [q, a] = FAQ[+b.dataset.i]; ans.classList.remove("vazio"); ans.innerHTML = `<span class="who">Telê · ${esc(q)}</span>${esc(a)}`; };
+  form.onsubmit = e => { e.preventDefault(); const q = $("#q").value.trim(); if (!q) { $("#q").focus(); return; } ans.classList.remove("vazio"); ans.innerHTML = `<span class="who">Telê · ${esc(q)}</span>${esc(answer(q))}`; };
 }
 
 /* Janela "por que um assistente" */
