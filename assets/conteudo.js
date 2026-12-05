@@ -516,11 +516,11 @@ const CANAL = {
   ],
   bio:["O São Paulo é gigante, e eu vou te mostrar por dentro.","Bastidores, gente de casa e o caminho até o Morumbi."],
   series:[
-    {k:"jogo", n:"Dia de jogo", f:"estadio.jpg", t:"O Morumbi antes de os portões abrirem", m:"8 min", d:"O estádio por trás da festa: gramado, segurança, limpeza, bilheteria e a equipe que chega antes de todo mundo."},
-    {k:"gente", n:"Quem faz o São Paulo", f:"arquibancada.jpg", t:"Um dia com quem cuida do Morumbi", m:"6 min", d:"Entrevistas com funcionários de todas as áreas, da rouparia ao financeiro, muitos deles com décadas de casa."},
-    {k:"bora", n:"Bora pro Morumbi", f:"bruno-morumbi.jpg", t:"Tem jogo no sábado. Vem com a gente?", m:"0:45", d:"Antes de cada jogo em casa, um funcionário diferente chama a torcida para lotar o estádio, com o link do ingresso."},
+    {k:"jogo", n:"Dia de jogo", f:"tunel.jpg", t:"O Morumbi antes de os portões abrirem", m:"8 min", d:"O estádio por trás da festa: gramado, segurança, limpeza, bilheteria e a equipe que chega antes de todo mundo."},
+    {k:"gente", n:"Quem faz o São Paulo", f:"gramado.jpg", t:"Um dia com quem cuida do Morumbi", m:"6 min", d:"Entrevistas com funcionários de todas as áreas, da rouparia ao financeiro, muitos deles com décadas de casa."},
+    {k:"bora", n:"Bora pro Morumbi", f:"torcida.jpg", t:"Tem jogo no sábado. Vem com a gente?", m:"0:45", d:"Antes de cada jogo em casa, um funcionário diferente chama a torcida para lotar o estádio, com o link do ingresso."},
     {k:"loja", n:"Achados da loja", f:"camisa.jpg", t:"Camisa em super promoção, só nesta semana", m:"0:30", d:"Produtos da loja oficial em grandes promoções, com link direto e cupom do canal, para medir o que vira venda."},
-    {k:"cafe", n:"Café com a torcida", f:"campo.jpg", t:"Perguntas sem filtro", m:"25 min", d:"Cafés e almoços com youtubers e influenciadores dedicados ao São Paulo, para ouvir o que a torcida está falando."}
+    {k:"cafe", n:"Café com a torcida", f:"estudio.jpg", t:"Perguntas sem filtro", m:"25 min", d:"Cafés e almoços com youtubers e influenciadores dedicados ao São Paulo, para ouvir o que a torcida está falando."}
   ],
   regras:[
     "**O canal é do clube.** O rosto é de uma pessoa, mas a conta, as senhas e o conteúdo pertencem ao São Paulo e continuam com ele se essa pessoa sair.",

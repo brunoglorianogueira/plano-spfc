@@ -91,7 +91,7 @@ const telaInsta = () => `<figure class="cel" aria-label="Simulação do perfil n
   <div class="ig-p"><img src="fotos/bruno-canal.jpg" alt="Bruno com a camisa do São Paulo no Morumbi"><div><b>${esc(CANAL.nome)}</b><small>Bastidores do São Paulo</small></div></div>
   ${CANAL.bio.map(x => `<p>${esc(x)}</p>`).join("")}<div class="ig-b"><span>Seguir</span><span>Mensagem</span></div>
   <div class="ig-h">${CANAL.series.map(x => `<div><img src="fotos/canal/${x.f}" alt=""><i>${esc(ROT[x.k])}</i></div>`).join("")}</div>
-  <div class="ig-g">${["g-bruno", "g-estadio", "g-camisa", "g-arquibancada", "g-campo", "g-direita"].map(f => `<img src="fotos/canal/${f}.jpg" alt="" loading="lazy">`).join("")}</div></div><figcaption>Instagram: vídeos curtos, convites para o jogo e achados da loja</figcaption></figure>`;
+  <div class="ig-g">${["g-bruno", "g-torcida", "g-camisa", "g-estadio", "g-tunel", "g-campo"].map(f => `<img src="fotos/canal/${f}.jpg" alt="" loading="lazy">`).join("")}</div></div><figcaption>Instagram: vídeos curtos, convites para o jogo e achados da loja</figcaption></figure>`;
 const telaYT = () => `<figure class="yt" aria-label="Simulação do canal no YouTube"><div class="yt-in"><div class="yt-top"><img src="fotos/bruno-canal.jpg" alt=""><div><b>${esc(CANAL.nome)}</b><small>Bastidores do São Paulo</small></div><span class="simu">Simulação</span></div>
   <div class="yt-g">${CANAL.series.filter(x => x.k !== "loja").map(x => `<div><div class="yt-t">${cena(x)}<i>${esc(x.m)}</i><u aria-hidden="true"></u></div><b>${esc(x.t)}</b></div>`).join("")}</div></div><figcaption>YouTube: bastidores e conversas mais longas</figcaption></figure>`;
 
@@ -223,8 +223,8 @@ const VIEWS = {
   "transparencia": () => `
     <div class="prose"><span class="eyebrow">Transparência</span><h2>Mostrar o trabalho faz parte do trabalho</h2><p class="lead">${esc(CANAL.intro)}</p></div>
     <div class="track"><h3>O que vai para cada lugar</h3><div class="ritmo">${CANAL.ritmo.map(x => `<div><small>${esc(x.q)}</small><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join("")}</div></div>
-    <div class="track"><h3>O canal "${esc(CANAL.nome)}"</h3><p>O nome dá ao canal o jeito de uma pessoa: alguém de dentro, com a camisa do clube, mostrando o São Paulo como ele é. O nome é provisório, e o rosto pode ser o de quem assumir a função. A conta seria do clube, criada e administrada com Comunicação e Marketing, no Instagram e no YouTube. As telas abaixo são uma <strong>simulação</strong>, feita com fotos reais do Morumbi: o canal ainda não existe.</p>
-    <div class="canal">${telaInsta()}${telaYT()}</div></div>
+    <div class="track"><h3>O canal "${esc(CANAL.nome)}"</h3><p>O nome dá ao canal o jeito de uma pessoa: alguém de dentro, com a camisa do clube, mostrando o São Paulo como ele é. O nome é provisório, e o rosto pode ser o de quem assumir a função. A conta seria do clube, criada e administrada com Comunicação e Marketing, no Instagram e no YouTube. As telas abaixo são uma <strong>simulação</strong>, feita com fotos ilustrativas: o canal ainda não existe.</p>
+    <div class="canal">${telaInsta()}${telaYT()}</div><p class="credito">Fotos: Morumbi, arquivo pessoal; túnel, gramado, estúdio e torcida, Unsplash (licença gratuita), sem relação com o São Paulo.</p></div>
     <div class="track"><h3>As cinco séries</h3><div class="series">${CANAL.series.map(x => `<article>${cena(x)}<div><h4>${esc(x.n)}</h4><p>${esc(x.d)}</p></div></article>`).join("")}</div></div>
     ${regras("Quatro regras para o canal", CANAL.regras)}
     <div class="duo2"><div class="track"><h3>Começar com um teste</h3><div class="cinza"><p>${esc(CANAL.piloto)}</p></div></div><div class="track"><h3>O que medir</h3><div class="cinza"><ul>${CANAL.medir.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div></div>`,
